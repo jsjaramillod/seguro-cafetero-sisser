@@ -1,0 +1,5 @@
+scope,policy_year,municipality_code,location,reference_year,total_policies,comparable_policies,total_known_area_ha,comparable_area_ha,premium_before_subsidy_brl,federal_subsidy_brl,premium_after_subsidy_brl,reference_output_brl,premium_before_subsidy_per_ha_brl,after_subsidy_premium_per_ha_brl,reference_output_per_ha_brl,before_subsidy_share_of_output_pct,after_subsidy_share_of_output_pct
+municipality,2024,3111606,"Campos Gerais",,50,50,566.0,566.0,776852.98,310740.98,466112.0,16316719.34,1372.53,823.52,28828.13,4.7611,2.8567
+state,2024,,"Minas Gerais",,2688,2687,38605.0,38565.0,69671001.27,27364706.44,42306294.83,1028195615.17,1806.59,1097.01,26661.37,6.776,4.1146
+release,2024,3111606,"Campos Gerais",2022,37,37,412.0,412.0,582674.3,233069.56,349604.74,12976278.06,1414.26,848.56,31495.82,4.4903,2.6942
+release,2024,3111606,"Campos Gerais",2023,13,13,154.0,154.0,194178.68,77671.42,116507.26,3340441.28,1260.9,756.54,21691.18,5.813,3.4878

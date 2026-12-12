@@ -11,5 +11,5 @@ jobs:
           persist-credentials: false
       - name: Reproduce the baseline and the 30% frequency scenario
         run: python3 -B -m unittest discover -s tests -p 'test_public_demo.py' -v
-      - name: Verify the municipal data release cutoff and exposure coverage
-        run: python3 -B -m unittest discover -s tests -p 'test_economic_coverage.py' -v
+      - name: Verify municipal data availability and premium-to-output calculations
+        run: python3 -B -m unittest discover -s tests -p 'test_economic_*.py' -v

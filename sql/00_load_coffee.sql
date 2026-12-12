@@ -13,7 +13,8 @@ CREATE TEMP TABLE coffee_source (
     state_code TEXT, premium_brl REAL NOT NULL, sum_insured_brl REAL NOT NULL CHECK (sum_insured_brl > 0),
     original_indemnity TEXT,
     payment_brl REAL CHECK (payment_brl >= 0), cause TEXT,
-    municipality_code TEXT, municipality TEXT, raw_proposal_date TEXT
+    municipality_code TEXT, municipality TEXT, raw_proposal_date TEXT,
+    insured_area_ha REAL, federal_subsidy_brl REAL
 ) STRICT;
 
 INSERT INTO coffee_source
@@ -24,7 +25,9 @@ SELECT trim(ID_PROPOSTA), trim(NM_RAZAO_SOCIAL), trim(NR_APOLICE), trim(ANO_APOL
        replace(nullif(nullif(trim("VALOR_INDENIZAÇÃO"), '-'), ''), ',', '.'),
        nullif(nullif(trim(replace(EVENTO_PREPONDERANTE, char(160), ' '), char(9,10,13,32)), '-'), ''),
        nullif(nullif(trim(CD_GEOCMU), '-'), ''), nullif(nullif(trim(NM_MUNICIPIO_PROPRIEDADE), '-'), ''),
-       trim(DT_PROPOSTA)
+       trim(DT_PROPOSTA),
+       replace(nullif(nullif(trim(NR_AREA_TOTAL), '-'), ''), ',', '.'),
+       replace(nullif(nullif(trim(VL_SUBVENCAO_FEDERAL), '-'), ''), ',', '.')
 FROM temp.sisser
 WHERE trim(NM_CULTURA_GLOBAL) = 'Café' AND trim(ANO_APOLICE) BETWEEN '2016' AND '2024';
 DROP TABLE temp.sisser;
@@ -46,6 +49,7 @@ CREATE TABLE coffee_policies (
     municipality TEXT,
     proposal_date TEXT CHECK (proposal_date IS NULL OR
         (date(proposal_date, '+0 days') IS NOT NULL AND date(proposal_date, '+0 days') = proposal_date)),
+    insured_area_ha REAL, federal_subsidy_cents INTEGER,
     UNIQUE (year, insurer, policy_number)
 ) STRICT;
 -- DT_PROPOSTA is a calendar date (DD/MM/YYYY). A missing or invalid date stays unknown.
@@ -60,7 +64,8 @@ SELECT proposal_id, insurer, policy_number, year, state_code,
        CAST(round(premium_brl * 100) AS INTEGER),
        CAST(round(sum_insured_brl * 100) AS INTEGER), original_indemnity,
        CAST(round(payment_brl * 100) AS INTEGER), cause, municipality_code, municipality,
-       CASE WHEN date(iso_date, '+0 days') = iso_date THEN iso_date END
+       CASE WHEN date(iso_date, '+0 days') = iso_date THEN iso_date END,
+       insured_area_ha, CAST(round(federal_subsidy_brl * 100) AS INTEGER)
 FROM parsed;
 COMMIT;
 DROP TABLE temp.coffee_source;

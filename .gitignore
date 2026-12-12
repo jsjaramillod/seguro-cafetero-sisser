@@ -25,6 +25,7 @@ __pycache__/
 !/results/brasilseg_mg_premium_by_rule_2024.csv
 !/results/brasilseg_mg_frequency_rules_2022_2024.csv
 !/results/indemnity_data_quality_by_year.csv
+!/results/coffee_premium_burden_2024.csv
 !/results/economic_coverage_2024.csv
 !/results/campos_gerais_pam_by_release_2024.csv
 !/results/pricing_reference_2024.csv
@@ -32,3 +33,4 @@ __pycache__/
 /docs/*
 !/docs/missing_indemnity_amounts.md
 !/docs/economic_coverage_2024.md
+!/docs/coffee_premium_burden_2024.md

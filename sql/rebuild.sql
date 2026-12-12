@@ -86,3 +86,6 @@
 
 -- Link each proposal to the latest municipal coffee indicators released before its proposal date.
 .read sql/25_economic_coverage.sql
+
+-- Compare recorded premiums after federal support with municipal gross output on the insured area.
+.read sql/26_coffee_premium_burden.sql

@@ -56,6 +56,16 @@ def predictors(rows, names):
     return np.array([[r[name] for name in names] for r in rows], dtype=float)
 
 
+def fit_predict(train, train_y, test, features):
+    if not features:
+        return np.full(len(test), train_y.mean())
+    fit = make_model()
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", ConvergenceWarning)
+        fit.fit(predictors(train, features), train_y)
+    return fit.predict_proba(predictors(test, features))[:, 1]
+
+
 def compare(rows):
     cohorts = {year: [r for r in rows if r["policy_year"] == year] for year in range(2021, 2025)}
     known = {year: [r for r in cohort if r["paid"] is not None] for year, cohort in cohorts.items()}
@@ -100,14 +110,7 @@ def compare(rows):
                 "outside_prior_unit_value_range": sum(v < low or v > high for v in test_prices),
             })
         for model, features in MODEL_FEATURES.items():
-            if features:
-                fit = make_model()
-                with warnings.catch_warnings():
-                    warnings.simplefilter("error", ConvergenceWarning)
-                    fit.fit(predictors(train, features), train_y)
-                probabilities = fit.predict_proba(predictors(test, features))[:, 1]
-            else:
-                probabilities = np.full(len(test), train_y.mean())
+            probabilities = fit_predict(train, train_y, test, features)
             results.append({
                 "test_year": year, "model": model, "training_year": year - 1,
                 "training_reported": len(train), "test_reported": len(test),

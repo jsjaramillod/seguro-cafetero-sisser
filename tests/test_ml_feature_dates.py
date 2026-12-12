@@ -15,6 +15,8 @@ class FrequencyFeatures(unittest.TestCase):
     def test_publication_cutoff_targets_and_feature_units(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
+            (root / "sql").mkdir()
+            (root / "sql/payment_frequency_feature_rows.sql").write_bytes((SQL.parent / "payment_frequency_feature_rows.sql").read_bytes())
             inputs = root / "data/ibge"
             inputs.mkdir(parents=True)
             (inputs / "pam_release_dates.csv").write_text(

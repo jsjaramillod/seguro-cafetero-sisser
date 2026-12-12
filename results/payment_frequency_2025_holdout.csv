@@ -1,0 +1,4 @@
+policy_year,model,training_year,training_reported,training_paid,policies,reported,unknown,expected_paid_all,predicted_frequency_pct_all,observed_paid_reported,expected_paid_reported,absolute_count_error_reported,brier_score_reported
+2025,last_year,2024,1823,199,756,0,756,82.52550741,10.91607241,,,,
+2025,logistic_policy,2024,1823,199,756,0,756,84.95323661,11.23720061,,,,
+2025,logistic_policy_ibge,2024,1823,199,756,0,756,55.88812032,7.39260851,,,,

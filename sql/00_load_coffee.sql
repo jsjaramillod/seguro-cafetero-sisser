@@ -13,7 +13,7 @@ CREATE TEMP TABLE coffee_source (
     state_code TEXT, premium_brl REAL NOT NULL, sum_insured_brl REAL NOT NULL CHECK (sum_insured_brl > 0),
     original_indemnity TEXT,
     payment_brl REAL CHECK (payment_brl >= 0), cause TEXT,
-    municipality_code TEXT, municipality TEXT
+    municipality_code TEXT, municipality TEXT, raw_proposal_date TEXT
 ) STRICT;
 
 INSERT INTO coffee_source
@@ -23,7 +23,8 @@ SELECT trim(ID_PROPOSTA), trim(NM_RAZAO_SOCIAL), trim(NR_APOLICE), trim(ANO_APOL
        trim("VALOR_INDENIZAÇÃO"),
        replace(nullif(nullif(trim("VALOR_INDENIZAÇÃO"), '-'), ''), ',', '.'),
        nullif(nullif(trim(replace(EVENTO_PREPONDERANTE, char(160), ' '), char(9,10,13,32)), '-'), ''),
-       nullif(nullif(trim(CD_GEOCMU), '-'), ''), nullif(nullif(trim(NM_MUNICIPIO_PROPRIEDADE), '-'), '')
+       nullif(nullif(trim(CD_GEOCMU), '-'), ''), nullif(nullif(trim(NM_MUNICIPIO_PROPRIEDADE), '-'), ''),
+       trim(DT_PROPOSTA)
 FROM temp.sisser
 WHERE trim(NM_CULTURA_GLOBAL) = 'Café' AND trim(ANO_APOLICE) BETWEEN '2016' AND '2024';
 DROP TABLE temp.sisser;
@@ -43,13 +44,23 @@ CREATE TABLE coffee_policies (
     indemnity_cents INTEGER, cause TEXT,
     municipality_code TEXT CHECK (length(municipality_code) = 7 AND municipality_code NOT GLOB '*[^0-9]*'),
     municipality TEXT,
+    proposal_date TEXT CHECK (proposal_date IS NULL OR
+        (date(proposal_date, '+0 days') IS NOT NULL AND date(proposal_date, '+0 days') = proposal_date)),
     UNIQUE (year, insurer, policy_number)
 ) STRICT;
+-- DT_PROPOSTA is a calendar date (DD/MM/YYYY). A missing or invalid date stays unknown.
+WITH parsed AS (
+    SELECT *, CASE WHEN raw_proposal_date GLOB '[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]'
+              THEN substr(raw_proposal_date, 7, 4) || '-' || substr(raw_proposal_date, 4, 2)
+                   || '-' || substr(raw_proposal_date, 1, 2) END AS iso_date
+    FROM coffee_source
+)
 INSERT INTO coffee_policies
 SELECT proposal_id, insurer, policy_number, year, state_code,
        CAST(round(premium_brl * 100) AS INTEGER),
        CAST(round(sum_insured_brl * 100) AS INTEGER), original_indemnity,
-       CAST(round(payment_brl * 100) AS INTEGER), cause, municipality_code, municipality
-FROM coffee_source;
+       CAST(round(payment_brl * 100) AS INTEGER), cause, municipality_code, municipality,
+       CASE WHEN date(iso_date, '+0 days') = iso_date THEN iso_date END
+FROM parsed;
 COMMIT;
 DROP TABLE temp.coffee_source;

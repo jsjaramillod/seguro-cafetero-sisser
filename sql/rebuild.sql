@@ -83,3 +83,6 @@
 .mode csv
 .once results/pricing_reference_2024.csv
 .read sql/24_pricing_calculator.sql
+
+-- Link each proposal to the latest municipal coffee indicators released before its proposal date.
+.read sql/25_economic_coverage.sql

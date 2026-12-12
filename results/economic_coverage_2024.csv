@@ -1,0 +1,3 @@
+scope,policy_year,municipality_code,location,total_policies,reported_policies,usable_policies,total_sum_insured_brl,reported_sum_insured_brl,usable_sum_insured_brl,reported_policy_pct,reported_insured_value_pct,usable_policy_pct,usable_insured_value_pct
+municipality,2024,3111606,"Campos Gerais",50,50,50,20285977.19,20285977.19,20285977.19,100.0,100.0,100.0,100.0
+state,2024,,"Minas Gerais",2688,2688,2687,1448699913.89,1448699913.89,1448225350.82,100.0,100.0,99.9628,99.9672

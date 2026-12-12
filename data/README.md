@@ -20,6 +20,8 @@ python3 -B -m unittest discover -s tests
 
 The rebuild requires SQLite 3.37 or later, gzip and iconv. To check the source file on macOS or Linux, run `shasum -a 256 "/path/to/extract.csv"`. The original records include policyholder and policy identifiers and location fields. The raw extract and the policy-level database are stored locally.
 
+The rebuild also imports the included IBGE municipal coffee observations and joins them to the proposal dates in the full SISSER extract. [IBGE input and provenance](ibge/README.md) · [Results for Campos Gerais and Minas Gerais](../docs/economic_coverage_2024.md)
+
 ## Verify the four aggregates
 
 After rebuilding, run this query against `data/derived/coffee.sqlite` and compare the rows with the values in `data/demo.sql`. Names in the official SISSER extract retain their Portuguese spelling.

@@ -28,6 +28,7 @@ The calculator opens on the reference case. Select `1`, enter `30` and press Ent
 | How do the policy records become a price? | [Data preparation](sql/00_load_coffee.sql) · [Pricing SQL](sql/24_pricing_calculator.sql) |
 | How are unknown payment outcomes handled? | [Missing indemnity amounts](docs/missing_indemnity_amounts.md) · [Historical validation of frequency estimates](results/brasilseg_mg_frequency_rules_2022_2024.csv) |
 | Where did the data come from? | [Source, extract version and full rebuild](data/README.md) · [Annual aggregates used by the demo](data/demo.sql) |
+| Which municipal coffee indicators were available when policies were proposed? | [Campos Gerais and Minas Gerais coverage](docs/economic_coverage_2024.md) · [SQL by municipality and release date](sql/25_economic_coverage.sql) |
 | When does the underwriting decision change? | [Margins by scenario](results/brasilseg_mg_margin_at_recorded_premium_2024.csv) · [Demo tests](tests/test_public_demo.py) |
 
 The demo runs the pricing query against an in-memory SQLite database. When a full local database is available at `data/derived/coffee.sqlite`, the launcher opens it read-only. Run the command below to verify both pricing decisions. GitHub Actions runs these checks on pushes and pull requests. [Verification workflow](.github/workflows/verify.yml)

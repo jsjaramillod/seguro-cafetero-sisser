@@ -1,0 +1,13 @@
+name: Verificar cotizador
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6.0.2
+        with:
+          persist-credentials: false
+      - name: Reproducir la referencia y la decisión al 30 %
+        run: python3 -B -m unittest discover -s pruebas -p 'test_demo_publica.py' -v

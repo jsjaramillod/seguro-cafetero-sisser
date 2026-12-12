@@ -1,0 +1,29 @@
+# Datos de trabajo de SISSER y salidas locales
+/datos/originales/
+/datos/derivados/
+*.sqlite
+*.sqlite-*
+*.db
+*.csv.gz
+*.zip
+*.env
+.env*
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+/AGENTS.md
+/HISTORIAL.local.md
+/README.html
+
+# El portafolio conserva las tablas agregadas necesarias para reproducir el caso.
+/resultados/*
+!/resultados/cotizador_unificado_referencia_2024.csv
+!/resultados/brasilseg_mg_cruce_frecuencia_pago_medio_2024.csv
+!/resultados/brasilseg_mg_reglas_frecuencia_2022_2024.csv
+!/resultados/brasilseg_mg_prima_por_regla_2024.csv
+!/resultados/brasilseg_mg_margen_prima_registrada_2024.csv
+!/resultados/guiones_por_aseguradora_anio.csv
+!/resultados/calidad_indemnizaciones_por_anio.csv
+/docs/*
+!/docs/tratamiento_guion_indemnizacion.md

@@ -30,6 +30,7 @@ The calculator opens on the reference case. Select `1`, enter `30` and press Ent
 | Where did the data come from? | [Source, extract version and full rebuild](data/README.md) · [Annual aggregates used by the demo](data/demo.sql) |
 | Which municipal coffee indicators were available when policies were proposed? | [Campos Gerais and Minas Gerais coverage](docs/economic_coverage_2024.md) · [SQL by municipality and release date](sql/25_economic_coverage.sql) |
 | How large is the premium after federal support relative to coffee output? | [Economic analysis of Campos Gerais and Minas Gerais](docs/coffee_premium_burden_2024.md) · [Aggregate results](results/coffee_premium_burden_2024.csv) |
+| Does logistic regression improve payment-frequency estimates? | [Time-based model comparison](docs/payment_frequency_ml.md) · [Annual predictions and scores](results/payment_frequency_ml_by_year.csv) |
 | When does the underwriting decision change? | [Margins by scenario](results/brasilseg_mg_margin_at_recorded_premium_2024.csv) · [Demo tests](tests/test_public_demo.py) |
 
 The demo runs the pricing query against an in-memory SQLite database. When a full local database is available at `data/derived/coffee.sqlite`, the launcher opens it read-only. Run the command below to verify both pricing decisions. GitHub Actions runs these checks on pushes and pull requests. [Verification workflow](.github/workflows/verify.yml)

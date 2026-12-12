@@ -1,5 +1,6 @@
 """Convert the official SIDRA table 1613 JSON response to the pinned municipal CSV."""
 
+import argparse
 import csv
 import json
 import sys
@@ -24,13 +25,17 @@ def numeric_value(raw):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--years", nargs="+", default=["2022", "2023"],
+                        metavar="YEAR", help="reference years expected in the JSON response")
+    expected_years = set(parser.parse_args().years)
     header, *records = json.load(sys.stdin)
     if header.get("D1C") != "Município (Código)" or header.get("D3C") != "Ano (Código)":
         raise ValueError("Unexpected SIDRA dimensions")
     observations = {}
     for row in records:
         code, year, variable = row["D1C"], row["D3C"], row["D2C"]
-        if (row["NC"] != "6" or row["D4C"] != "2723" or year not in {"2022", "2023"}
+        if (row["NC"] != "6" or row["D4C"] != "2723" or year not in expected_years
                 or not (len(code) == 7 and code.startswith("31") and code.isdigit())):
             raise ValueError("Unexpected geography, crop or reference year")
         field, unit = VARIABLES[variable]
@@ -42,7 +47,7 @@ def main():
         values[field] = numeric_value(row["V"])
 
     fields = [field for field, _ in VARIABLES.values()]
-    if not observations or {year for _, year in observations} != {"2022", "2023"}:
+    if not observations or {year for _, year in observations} != expected_years:
         raise ValueError("Incomplete SIDRA response")
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(["municipality_code", "reference_year", *fields])

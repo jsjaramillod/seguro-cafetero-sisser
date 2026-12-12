@@ -1,0 +1,5 @@
+policy_year,all_policies,reported,unknown,reported_pct,observed_paid,reported_with_both_ibge_features,first_reported_proposal,last_reported_proposal,prior_min_unit_value_brl_per_tonne,prior_max_unit_value_brl_per_tonne,scored_with_unit_value,outside_prior_unit_value_range
+2021,3642,706,2936,19.38495332,414,699,2020-12-29,2021-12-17,,,,
+2022,1574,152,1422,9.65692503,86,152,2022-01-03,2022-08-01,6166.73251679,8612.81560023,152,2
+2023,1410,965,445,68.43971631,33,964,2022-08-30,2023-08-04,7550.0,8774.06235879,964,963
+2024,2688,1823,865,67.81994048,199,1822,2023-12-29,2024-10-30,7666.66666667,15850.49019608,1822,1226

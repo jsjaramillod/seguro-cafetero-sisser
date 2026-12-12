@@ -22,6 +22,8 @@ The rebuild requires SQLite 3.37 or later, gzip and iconv. To check the source f
 
 The rebuild also imports the included IBGE municipal coffee observations and joins them to the proposal dates in the full SISSER extract. [IBGE input and provenance](ibge/README.md) · [Results for Campos Gerais and Minas Gerais](../docs/economic_coverage_2024.md)
 
+The optional ML comparison uses the same local policy records and the historical IBGE releases. The full SQL rebuild prepares the features. The Python command in the model report produces the three aggregate evaluation tables. [Payment-frequency model and reproduction instructions](../docs/payment_frequency_ml.md)
+
 ## Verify the four aggregates
 
 After rebuilding, run this query against `data/derived/coffee.sqlite` and compare the rows with the values in `data/demo.sql`. Names in the official SISSER extract retain their Portuguese spelling.

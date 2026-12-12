@@ -1,0 +1,4 @@
+model,folds,test_reported,observed_paid,expected_paid,mean_absolute_annual_count_error,pooled_brier_score
+last_year,3,2940,318,697.46091922,217.59301798,0.18010194
+logistic_policy,3,2940,318,665.98025561,223.00273895,0.18234565
+logistic_policy_ibge,3,2940,318,231.77591597,43.29722357,0.08907811

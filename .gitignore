@@ -28,9 +28,13 @@ __pycache__/
 !/results/coffee_premium_burden_2024.csv
 !/results/economic_coverage_2024.csv
 !/results/campos_gerais_pam_by_release_2024.csv
+!/results/payment_frequency_ml_by_year.csv
+!/results/payment_frequency_ml_summary.csv
+!/results/payment_frequency_ml_cohorts.csv
 !/results/pricing_reference_2024.csv
 !/results/missing_amounts_by_insurer_year.csv
 /docs/*
 !/docs/missing_indemnity_amounts.md
 !/docs/economic_coverage_2024.md
 !/docs/coffee_premium_burden_2024.md
+!/docs/payment_frequency_ml.md

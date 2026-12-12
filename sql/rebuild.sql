@@ -89,3 +89,6 @@
 
 -- Compare recorded premiums after federal support with municipal gross output on the insured area.
 .read sql/26_coffee_premium_burden.sql
+
+-- Prepare the proposal-date predictors and payment labels. Fit the optional ML models separately in Python.
+.read sql/27_payment_frequency_features.sql

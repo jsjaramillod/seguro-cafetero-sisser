@@ -1,0 +1,5 @@
+scenario,status,policies,missing_amounts,recorded_net_premium_brl_per_policy,pure_premium_brl_per_policy,expenses_pct,commissions_pct,target_margin_pct,required_commercial_premium_brl_per_policy,required_minus_recorded_brl_per_policy,scenario_margin_brl_per_policy,scenario_margin_pct,meets_target,max_pure_premium_for_target_brl_per_policy,budget_for_missing_payments_brl,scenario_frequency_pct,mean_payment_if_paid_brl,max_frequency_for_target_pct,max_paid_policies_with_dash
+no_additional_payments,OK,2688,865,25945.18,6197.8,15,10,5,8853.99,-17091.18,13261.09,51.112,1,18161.62,32158771.43,0.0,156636.56,23.7351,205
+reference_2023,OK,2688,865,25945.18,7921.52,15,10,5,11316.45,-14628.73,11537.37,44.4683,1,18161.62,32158771.43,3.4197,156636.56,23.7351,205
+pooled_history,OK,2688,865,25945.18,20935.18,15,10,5,29907.41,3962.23,-1476.3,-5.6901,0,18161.62,32158771.43,29.2375,156636.56,23.7351,205
+stress_2021,OK,2688,865,25945.18,38392.26,15,10,5,54846.08,28900.91,-18933.38,-72.9745,0,18161.62,32158771.43,58.6402,170607.73,21.7914,188

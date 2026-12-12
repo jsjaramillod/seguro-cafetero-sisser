@@ -1,6 +1,6 @@
-# Datos de trabajo de SISSER y salidas locales
-/datos/originales/
-/datos/derivados/
+# Local source data and build artifacts
+/data/raw/
+/data/derived/
 *.sqlite
 *.sqlite-*
 *.db
@@ -13,17 +13,19 @@ __pycache__/
 *.pyc
 .venv/
 /AGENTS.md
-/HISTORIAL.local.md
 /README.html
+/.local-history/
+/PROJECT_HISTORY.md
+/working-notes/
 
-# El portafolio conserva las tablas agregadas necesarias para reproducir el caso.
-/resultados/*
-!/resultados/cotizador_unificado_referencia_2024.csv
-!/resultados/brasilseg_mg_cruce_frecuencia_pago_medio_2024.csv
-!/resultados/brasilseg_mg_reglas_frecuencia_2022_2024.csv
-!/resultados/brasilseg_mg_prima_por_regla_2024.csv
-!/resultados/brasilseg_mg_margen_prima_registrada_2024.csv
-!/resultados/guiones_por_aseguradora_anio.csv
-!/resultados/calidad_indemnizaciones_por_anio.csv
+# Include only the reviewed aggregate outputs used in the portfolio.
+/results/*
+!/results/brasilseg_mg_frequency_severity_grid_2024.csv
+!/results/brasilseg_mg_margin_at_recorded_premium_2024.csv
+!/results/brasilseg_mg_premium_by_rule_2024.csv
+!/results/brasilseg_mg_frequency_rules_2022_2024.csv
+!/results/indemnity_data_quality_by_year.csv
+!/results/pricing_reference_2024.csv
+!/results/missing_amounts_by_insurer_year.csv
 /docs/*
-!/docs/tratamiento_guion_indemnizacion.md
+!/docs/missing_indemnity_amounts.md

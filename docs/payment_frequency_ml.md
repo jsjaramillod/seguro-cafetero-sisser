@@ -2,6 +2,8 @@
 
 **The logistic regression with IBGE data came closest to the annual number of paid policies in two of three test years.** Across 2,940 Brasilseg coffee policies in Minas Gerais with reported outcomes, its mean absolute annual count error was **43.3 policies**, compared with **217.6** for the previous-year frequency. In 2024 it predicted 132.2 paid policies against 199 observed. I would use it as a challenger to the current pricing assumption and verify it on a later cohort with dated claim records before changing the calculator. [Annual predictions](../results/payment_frequency_ml_by_year.csv) · [Model comparison](../results/payment_frequency_ml_summary.csv)
 
+A subsequent sensitivity test measures how much of this advantage depends on out-of-range coffee unit values. [Price stability analysis](payment_frequency_price_stability.md)
+
 The 2025 follow-up applies these same specifications to the next available SISSER cohort. [2025 forecasts and outcome availability](payment_frequency_2025.md)
 
 ## Predictions on held-out cohorts

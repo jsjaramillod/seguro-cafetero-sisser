@@ -1,6 +1,6 @@
 # Should Brasilseg use a random forest to forecast coffee insurance payments in Minas Gerais?
 
-**I would keep the previous-year reported payment frequency as the pricing reference.** On 2,940 policies with known outcomes from 2022 through 2024, none of the three forests beat that rule on either the annual count error or the policy-level probability score. With municipal yield and nominal coffee value, the forest did improve on the pruned tree in every test year. It still missed the annual number of paid policies by 223.7 on average, compared with 217.6 for the previous-year rule and 43.3 for logistic regression with the same nominal inputs. [Scores for all specifications](../results/payment_forest_summary.csv)
+On 2,940 policies with known outcomes from 2022 through 2024, none of the three forests beat that rule on either the annual count error or the policy-level probability score. With municipal yield and nominal coffee value, the forest did improve on the pruned tree in every test year. It still missed the annual number of paid policies by 223.7 on average, compared with 217.6 for the previous-year rule and 43.3 for logistic regression with the same nominal inputs. [Scores for all specifications](../results/payment_forest_summary.csv)
 
 ## How the models compared
 

@@ -71,7 +71,7 @@ def price_support(train, test, year, name):
     }
 
 
-def evaluate_fold(train, test, year):
+def predict_fold(train, test, year):
     if not train or not test or any(r["paid"] not in (0, 1) or r["policy_year"] != year - 1 for r in train):
         raise ValueError(f"Expected known outcomes from {year - 1} and a nonempty {year} test cohort")
     if any(r["policy_year"] != year or not r["proposal_date"] for r in test) or any(
@@ -82,8 +82,6 @@ def evaluate_fold(train, test, year):
         raise ValueError(f"Training and test proposal dates overlap in {year}")
 
     train_y = np.array([r["paid"] for r in train])
-    observed = np.array([r["paid"] is not None for r in test])
-    test_y = np.array([r["paid"] for r in test if r["paid"] is not None])
     predictions = {
         model: fit_predict(train, train_y, test, features) for model, features in MODEL_FEATURES.items()
     }
@@ -99,6 +97,13 @@ def evaluate_fold(train, test, year):
         root_index = tree.tree_.feature[0]
         tree_details[name] = (tree.get_n_leaves(), features[root_index] if root_index >= 0 else None)
 
+    return predictions, tree_details
+
+
+def evaluate_fold(train, test, year):
+    predictions, tree_details = predict_fold(train, test, year)
+    observed = np.array([r["paid"] is not None for r in test])
+    test_y = np.array([r["paid"] for r in test if r["paid"] is not None])
     annual = []
     for model, p in predictions.items():
         score = score_predictions(test_y, p[observed]) if len(test_y) else {}

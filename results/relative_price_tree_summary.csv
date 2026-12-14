@@ -1,0 +1,9 @@
+model,from_year,to_year,reported_policies,mean_absolute_annual_count_error,pooled_brier_score
+last_year,2022,2024,2940,217.59301798,0.18010194
+logistic_policy,2022,2024,2940,223.00273895,0.18234565
+logistic_policy_ibge,2022,2024,2940,43.29722357,0.08907811
+logistic_policy_ibge_bounded_price,2022,2024,2940,214.67548456,0.17525492
+logistic_policy_ibge_relative,2022,2024,2940,257.92288692,0.22438898
+tree_policy,2022,2024,2940,218.13580408,0.18725319
+tree_policy_ibge,2022,2024,2940,238.03472912,0.20232531
+tree_policy_ibge_relative,2022,2024,2940,233.66652325,0.20034595

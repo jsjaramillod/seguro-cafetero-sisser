@@ -41,3 +41,39 @@ curl --fail --location 'https://apisidra.ibge.gov.br/values/t/1613/n6/in%20n3%20
 python3 data/ibge/prepare_pam.py --years 2019 2020 2021 < data/raw/pam_history_latest.json > data/raw/pam_history_latest.csv
 diff -u data/ibge/pam_coffee_mg_history.csv data/raw/pam_history_latest.csv
 ```
+
+## Minas Gerais reference values for the relative coffee price
+
+The classification-tree comparison divides each municipal coffee value per tonne by the Minas Gerais value per tonne from the same PAM reference year. The state denominator is `1,000 × state production value (thousand BRL) / state production (tonnes)`. The state totals come directly from SIDRA table 1613, geography level 3, state code 31, and total coffee in beans (classification 82, category 2723). Summing municipal values for 2019–2023 gives differences of BRL 5,000–36,000 from the official state totals. Use the official state observations for the denominator. [Official state series](https://apisidra.ibge.gov.br/values/t/1613/n3/31/v/214,215/p/2019,2020,2021,2022,2023/c82/2723) · [Normalized CSV](pam_coffee_mg_state.csv)
+
+The project downloaded the state series on December 13, 2026. SHA-256 for the archived response (`data/raw/ibge_pam_mg_state_coffee_2019_2023.json`) is `f160fb61ba5a06e08fa5c9d5df37b761f88e29b7006eb760c444af94c16b478c`. SHA-256 for the normalized CSV is `3ee3f71bf809396b9ea97121abd7edc155a880f83f0fd54a240312c5e8bdc120`. Match its reference year to the municipal edition selected for the proposal using the release calendar above. Both series can include revisions made after their original publication.
+
+To check a fresh download, run these commands from the project root. They keep the fresh files in `data/raw/` and compare the new values with the pinned CSV.
+
+```sh
+mkdir -p data/raw
+curl --fail --location 'https://apisidra.ibge.gov.br/values/t/1613/n3/31/v/214,215/p/2019,2020,2021,2022,2023/c82/2723' \
+  --output data/raw/pam_mg_state_latest.json
+python3 - <<'PY' > data/raw/pam_mg_state_latest.csv
+import csv
+import json
+import sys
+from pathlib import Path
+
+years = [str(year) for year in range(2019, 2024)]
+expected_units = {"214": "1017", "215": "40"}
+observations = {}
+records = json.loads(Path("data/raw/pam_mg_state_latest.json").read_text(encoding="utf-8"))
+for row in records[1:]:
+    year, variable = row["D3C"], row["D2C"]
+    assert (row["NC"], row["D1C"], row["D4C"]) == ("3", "31", "2723")
+    assert year in years and row["MC"] == expected_units[variable]
+    assert (year, variable) not in observations
+    observations[year, variable] = int(row["V"])
+writer = csv.writer(sys.stdout, lineterminator="\n")
+writer.writerow(["reference_year", "production_tonnes", "production_value_thousand_brl"])
+for year in years:
+    writer.writerow([year, observations[year, "214"], observations[year, "215"]])
+PY
+diff -u data/ibge/pam_coffee_mg_state.csv data/raw/pam_mg_state_latest.csv
+```

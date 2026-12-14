@@ -1,0 +1,9 @@
+test_year,training_year,model,training_reported,test_policies,test_reported,observed_paid_reported,expected_paid_test,predicted_frequency_pct_test,expected_paid_reported,absolute_count_error_reported,brier_reported,tree_leaves,tree_root_feature
+2025,2024,last_year,1823,756,0,,82.52550741,10.91607241,,,,,
+2025,2024,logistic_policy,1823,756,0,,84.95323661,11.23720061,,,,,
+2025,2024,logistic_policy_ibge,1823,756,0,,55.88812032,7.39260851,,,,,
+2025,2024,logistic_policy_ibge_bounded_price,1823,756,0,,55.88812032,7.39260851,,,,,
+2025,2024,logistic_policy_ibge_relative,1823,756,0,,81.44901393,10.77367909,,,,,
+2025,2024,tree_policy,1823,756,0,,82.52550741,10.91607241,,,,1,
+2025,2024,tree_policy_ibge,1823,756,0,,82.52550741,10.91607241,,,,1,
+2025,2024,tree_policy_ibge_relative,1823,756,0,,82.52550741,10.91607241,,,,1,

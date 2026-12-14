@@ -28,6 +28,10 @@ __pycache__/
 !/results/coffee_premium_burden_2024.csv
 !/results/economic_coverage_2024.csv
 !/results/campos_gerais_pam_by_release_2024.csv
+!/results/relative_price_tree_by_year.csv
+!/results/relative_price_tree_summary.csv
+!/results/relative_price_tree_price_ranges.csv
+!/results/relative_price_tree_2025_forecasts.csv
 !/results/payment_frequency_price_stability.csv
 !/results/payment_frequency_price_stability_summary.csv
 !/results/payment_frequency_2025_holdout.csv
@@ -44,3 +48,4 @@ __pycache__/
 !/docs/payment_frequency_ml.md
 !/docs/payment_frequency_2025.md
 !/docs/payment_frequency_price_stability.md
+!/docs/relative_price_tree.md

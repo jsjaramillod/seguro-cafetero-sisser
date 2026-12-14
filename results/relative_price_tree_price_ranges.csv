@@ -1,0 +1,7 @@
+test_year,feature,train_with_value,train_min,train_max,test_policies,test_with_value,test_missing,test_outside_training_range
+2022,municipal_unit_value_brl_per_tonne,699,6166.73251679,8612.81560023,152,152,0,2
+2022,municipal_to_state_unit_value,699,0.93274297,1.07017404,152,152,0,2
+2023,municipal_unit_value_brl_per_tonne,152,7550.0,8774.06235879,965,964,1,963
+2023,municipal_to_state_unit_value,152,0.93811529,1.09020955,965,964,1,35
+2024,municipal_unit_value_brl_per_tonne,964,7666.66666667,15850.49019608,1823,1822,1,1226
+2024,municipal_to_state_unit_value,964,0.66522254,1.15735685,1823,1822,1,0

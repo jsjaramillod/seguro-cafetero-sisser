@@ -92,3 +92,6 @@
 
 -- Prepare the proposal-date predictors and payment labels. Fit the optional ML models separately in Python.
 .read sql/27_payment_frequency_features.sql
+
+-- Load the published Minas Gerais totals for comparing municipal and state coffee unit values.
+.read sql/29_minas_gerais_coffee_values.sql

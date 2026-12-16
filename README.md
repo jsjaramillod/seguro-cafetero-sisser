@@ -30,6 +30,7 @@ The calculator opens on the reference case. Select `1`, enter `30` and press Ent
 | Where did the data come from? | [Source, extract version and full rebuild](data/README.md) · [Annual aggregates used by the demo](data/demo.sql) |
 | Which municipal coffee indicators were available when policies were proposed? | [Campos Gerais and Minas Gerais coverage](docs/economic_coverage_2024.md) · [SQL by municipality and release date](sql/25_economic_coverage.sql) |
 | How large is the premium after federal support relative to coffee output? | [Economic analysis of Campos Gerais and Minas Gerais](docs/coffee_premium_burden_2024.md) · [Aggregate results](results/coffee_premium_burden_2024.csv) |
+| How much does Gamma severity change the pure premium on the 2024 portfolio? | [2024 quote comparison](docs/gamma_quote_2024.md) · [Scenario results](results/gamma_quote_2024.csv) |
 | How accurately can we estimate the amount paid on a coffee policy with a positive indemnity? | [Gamma severity model and underwriting implications](docs/payment_severity.md) · [Annual indemnity amounts and errors](results/payment_severity_by_year.csv) |
 | Does a random forest improve annual payment forecasts? | [Random forest comparison](docs/payment_forest.md) · [Annual counts and probability scores](results/payment_forest_by_year.csv) |
 | Do pruned trees or a municipal-to-state coffee value improve payment estimates? | [Model comparison and underwriting decision](docs/relative_price_tree.md) · [Backtest scores](results/relative_price_tree_summary.csv) |

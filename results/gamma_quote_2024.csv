@@ -1,0 +1,4 @@
+scenario,portfolio_policies,reported_2024,dash_policies,reported_2023,paid_2023,payment_probability,expected_paid_dashes,mean_positive_payment_brl,recorded_indemnities_brl,expected_dash_indemnities_brl,expected_portfolio_indemnities_brl,pure_premium_brl,indemnity_change_vs_reference_brl,pure_premium_change_vs_reference_brl,change_vs_reference_pct
+calculator_reference,2688,1823,865,965,33,0.03419689,29.58031088,156636.55658537,16659675.34,4633358.03909769,21293033.37909769,7921.52,0.0,0.0,0.0
+prior_year_mean,2688,1823,865,965,33,0.03419689,29.58031088,80397.70484848,16659675.34,2378189.10352332,19037864.44352332,7082.54,-2255168.93557437,-838.97653853,-10.59111163
+policy_gamma,2688,1823,865,965,33,0.03419689,29.58031088,78075.50948933,16659675.34,2309497.8428734,18969173.1828734,7056.98,-2323860.19622429,-864.531323,-10.91371133

@@ -6,6 +6,8 @@
 
 **Revised estimate.** Using the latest reported amount where available and the original payment assumptions for the remaining 760 gives a pure premium of **BRL 14,163.42** and a **20.41%** estimated margin. At the historical mean payment, 94 of the 760 can pay before the margin falls below 5%. [Compare three reconciliation rules and five payment scenarios](docs/reconciled_pricing_2024.md)
 
+**Monte Carlo risk.** With a 15% payment probability on the 760 unresolved policies, the estimated chance of falling below the 5% margin is 0.35% using earlier amounts, 87.60% using the latest amounts and 98.85% using the higher amount on each policy. [Compare payment assumptions and margin distributions](docs/margin_risk_2024.md)
+
 ## Original calculator scenarios
 
 | Per-policy result | Reference frequency of 3.42% | Scenario frequency of 30% |

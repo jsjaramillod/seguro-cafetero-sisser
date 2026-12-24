@@ -52,6 +52,8 @@ The counts cover **all** payments among the 760 at the historical mean. The 38 n
 
 **What would change the decision?** I would request dated payment and reversal records for the 97 conflicting amounts, confirmation of the 175 earlier positive payments missing from the latest file, and claim closure status for the 760 unresolved policies. I would review the estimate as these arrive. The first warning level is BRL 12.32 million in additional payments, the amount available under the higher-amount rule.
 
+[Next step · Simulate the probability of falling below 5% when both payment counts and amounts vary](margin_risk_2024.md)
+
 ## Reproduce the estimates
 
 Use the [versioned inputs and Python environment](indemnity_reconciliation_2024.md#reproduce-the-reconciliation), including the frozen Gamma predictions. From the repository root run the following commands.

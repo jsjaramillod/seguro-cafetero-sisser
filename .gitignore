@@ -28,6 +28,8 @@ __pycache__/
 !/results/coffee_premium_burden_2024.csv
 !/results/economic_coverage_2024.csv
 !/results/campos_gerais_pam_by_release_2024.csv
+!/results/indemnity_reconciliation_2024.csv
+!/results/dash_forecast_comparison_2024.csv
 !/results/gamma_quote_2024.csv
 !/results/gamma_quote_2024_diagnostics.csv
 !/results/payment_severity_by_year.csv
@@ -58,3 +60,4 @@ __pycache__/
 !/docs/payment_forest.md
 !/docs/payment_severity.md
 !/docs/gamma_quote_2024.md
+!/docs/indemnity_reconciliation_2024.md

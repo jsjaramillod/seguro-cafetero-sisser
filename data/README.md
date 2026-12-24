@@ -24,6 +24,8 @@ The rebuild also imports the included IBGE municipal coffee observations and joi
 
 The optional ML comparison uses the same local policy records and the historical IBGE releases. The full SQL rebuild prepares the features. The Python command in the model report produces the three aggregate evaluation tables. [Payment-frequency model and reproduction instructions](../docs/payment_frequency_ml.md)
 
+The December 2026 reconciliation reads two additional SISSER files in a separate step. It compares them with the original policy records and saved 2024 forecasts. [Reconciliation inputs, checksums and commands](../docs/indemnity_reconciliation_2024.md#reproduce-the-reconciliation)
+
 ## Verify the four aggregates
 
 After rebuilding, run this query against `data/derived/coffee.sqlite` and compare the rows with the values in `data/demo.sql`. Names in the official SISSER extract retain their Portuguese spelling.

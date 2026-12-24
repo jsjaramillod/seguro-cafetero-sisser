@@ -1,0 +1,7 @@
+scope,scenario,forecast_policies,published_outcomes,missing_outcomes,published_zeros,published_positive,expected_positive,published_indemnities_brl,expected_indemnities_brl,published_minus_expected_brl,excess_pct,published_mean_on_positives_brl,predicted_mean_on_same_positives_brl
+all_dashes,calculator_reference,865,105,760,67,38,29.58031088,6321178.87,4633358.04,1687820.83,36.4276,166346.81,156636.56
+all_dashes,policy_gamma,865,105,760,67,38,29.58031088,6321178.87,2309497.84,4011681.03,173.7036,166346.81,76559.76
+all_dashes,prior_year_mean,865,105,760,67,38,29.58031088,6321178.87,2378189.1,3942989.77,165.798,166346.81,80397.7
+matched_dashes,calculator_reference,105,105,0,67,38,3.59067358,6321178.87,562430.74,5758748.13,1023.9035,166346.81,156636.56
+matched_dashes,policy_gamma,105,105,0,67,38,3.59067358,6321178.87,277870.68,6043308.19,2174.8636,166346.81,76559.76
+matched_dashes,prior_year_mean,105,105,0,67,38,3.59067358,6321178.87,288681.91,6032496.96,2089.6692,166346.81,80397.7

@@ -10,6 +10,8 @@
 
 **Why the quote moves.** Replacing the pooled severity with the simple 2023 mean accounts for BRL 838.98 per portfolio policy, about 97% of the decrease. Moving from that mean to Gamma accounts for a further BRL 25.55. Both steps use the same frequency. Differences use unrounded amounts, giving BRL 864.53 per policy overall. [Current pricing case](../portfolio/pricing_case.md) · [Gamma severity backtest](payment_severity.md)
 
+The December 2026 release supplies amounts for 105 of the original dashes. It also revises some previously recorded amounts. [Compare the archived quotes with the later release](indemnity_reconciliation_2024.md)
+
 ## From one policy to the portfolio
 
 1. In 2023, 33 of the 965 policies with a reported indemnity had a positive payment. Applying the exact fraction **33/965** to each of the 865 dashes implies **29.58 expected paid policies**. This is a fractional expectation across the cohort.

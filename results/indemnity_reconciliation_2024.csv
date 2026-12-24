@@ -1,0 +1,11 @@
+original_status,new_status,policies,original_amount_brl,new_amount_brl,comparable_change_brl,increases,decreases,unchanged
+added,absent,1,,,,0,0,0
+dash,absent,760,,,,0,0,0
+dash,positive,38,,6321178.87,,0,0,0
+dash,zero,67,,0.0,,0,0,0
+positive,absent,175,13859046.24,,,0,0,0
+positive,positive,8,415421.15,1025057.54,609636.39,4,4,0
+positive,zero,16,2385207.95,0.0,-2385207.95,0,16,0
+zero,absent,1440,0.0,,,0,0,0
+zero,positive,73,0.0,12795074.02,12795074.02,73,0,0
+zero,zero,111,0.0,0.0,0.0,0,0,111

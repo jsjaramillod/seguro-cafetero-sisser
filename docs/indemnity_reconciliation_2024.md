@@ -33,6 +33,8 @@ The December policy file retains all 2,688 original proposals and adds one with 
 
 For underwriting, I would retain the original quote as a historical benchmark and request dated payment, reversal and closure records before updating the portfolio’s pure premium or margin. Adding the new payments to the old portfolio total would mix two releases with conflicting amounts. The BRL 20.14 million figure is the subtotal published on the 313 matched policies. The differences between releases do not establish the timing or reason for a payment change.
 
+[Next step · Recalculate the pure premium and test the 5% margin under three reconciliation rules](reconciled_pricing_2024.md)
+
 ## Data controls
 
 - Start from the September 3, 2025 SISSER extract and the forecasts archived in [the original Gamma quote commit](https://github.com/jsjaramillod/seguro-cafetero-sisser/commit/5fdf5797e773c316a99f29835969e057faa6a317). The local comparison reads the saved probabilities and conditional amounts. It uses the published forecast totals as a cross-check. The later file contains no settlement timeline, so this is a comparison between data releases.

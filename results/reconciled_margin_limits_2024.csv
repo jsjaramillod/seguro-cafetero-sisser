@@ -1,0 +1,4 @@
+rule,policies,positive_policies,zero_policies,unresolved,selected_brl,net_premiums_brl,expenses_pct,commissions_pct,target_margin_pct,claims_budget_brl,pure_ceiling_brl_per_policy,available_for_unresolved_brl,pooled_mean_brl,max_paid_at_target,margin_at_max_pct,first_below_target,first_below_margin_pct,max_expected_frequency_pct
+higher_amount,2688,310,1618,760,36497502.64,69740638.24,15.0,10.0,5.0,48818446.768,18161.62,12320944.128,156636.55658537,78,5.1481,79,4.9235,10.34992657
+latest_first,2688,294,1634,760,34000356.67,69740638.24,15.0,10.0,5.0,48818446.768,18161.62,14818090.098,156636.55658537,94,5.1351,95,4.9106,12.44759678
+original_first,2688,237,1691,760,22980854.21,69740638.24,15.0,10.0,5.0,48818446.768,18161.62,25837592.558,156636.55658537,164,5.2139,165,4.9893,21.70427712

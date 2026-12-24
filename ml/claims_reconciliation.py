@@ -132,14 +132,19 @@ def reconcile(db, policies_csv, claims_csv, scenarios_csv, predictions_csv):
     return transitions, comparisons, detail
 
 
-def main():
+def reconcile_project(db):
     raw, local, results = ROOT / "data/raw", ROOT / "data/derived", ROOT / "results"
+    return reconcile(
+        db, raw / "sisser_policies_2021_2025.csv", raw / "sisser_indemnities_2006_2025.csv",
+        results / "gamma_quote_2024.csv", local / "gamma_quote_2024_dash_predictions.csv",
+    )
+
+
+def main():
+    local, results = ROOT / "data/derived", ROOT / "results"
     with closing(sqlite3.connect((local / "coffee.sqlite").as_uri() + "?mode=ro", uri=True)) as db:
         db.row_factory = sqlite3.Row
-        transitions, comparisons, detail = reconcile(
-            db, raw / "sisser_policies_2021_2025.csv", raw / "sisser_indemnities_2006_2025.csv",
-            results / "gamma_quote_2024.csv", local / "gamma_quote_2024_dash_predictions.csv",
-        )
+        transitions, comparisons, detail = reconcile_project(db)
     write_csv(results / "indemnity_reconciliation_2024.csv", transitions)
     write_csv(results / "dash_forecast_comparison_2024.csv", comparisons)
     write_csv(local / "indemnity_reconciliation_2024_detail.csv", detail)

@@ -2,7 +2,11 @@
 
 **Would the premium Brasilseg recorded in Minas Gerais in 2024 have covered indemnity payments and a 5% target margin?** Of the 2,688 coffee policies in the portfolio, 865 had a dash in the indemnity field. I built a pricing calculator in SQLite and Python to show how the answer changes with the assumed frequency and size of payments on those policies. [One-page underwriting brief (PDF)](portfolio/underwriting_brief.pdf)
 
-**December 2026 follow-up.** SISSER now reports BRL 6.32 million on 38 of the 865 original dashes, exceeding the calculator’s BRL 4.63 million forecast for the entire group. Another 67 have explicit zeros and 760 still lack a recorded outcome. The quotes below reproduce the original assumptions. [Reconciliation and forecast comparison](docs/indemnity_reconciliation_2024.md)
+**December 2026 follow-up.** SISSER now reports BRL 6.32 million on 38 of the 865 original dashes, exceeding the calculator’s BRL 4.63 million forecast for the entire group. Another 67 have explicit zeros and 760 still lack a recorded outcome. [Reconciliation and forecast comparison](docs/indemnity_reconciliation_2024.md)
+
+**Revised estimate.** Using the latest reported amount where available and the original payment assumptions for the remaining 760 gives a pure premium of **BRL 14,163.42** and a **20.41%** estimated margin. At the historical mean payment, 94 of the 760 can pay before the margin falls below 5%. [Compare three reconciliation rules and five payment scenarios](docs/reconciled_pricing_2024.md)
+
+## Original calculator scenarios
 
 | Per-policy result | Reference frequency of 3.42% | Scenario frequency of 30% |
 |---|---:|---:|

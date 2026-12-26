@@ -6,7 +6,7 @@ At a 15% payment frequency among the 760 unresolved policies, two of six covers 
 
 [Download the interactive comparison](https://github.com/jsjaramillod/seguro-cafetero-sisser/raw/refs/heads/main/portfolio/reinsurance_2024.html) · [All 168 results](../results/reinsurance_2024.csv) · [Model](../ml/reinsurance_2024.py)
 
-Open the downloaded HTML file in a browser. It works offline. Change the payment assumption, reconciliation rule or confidence level, then enter a separate price for each contract as a percentage of its limit. The default **5% of the limit** is an illustrative price. The separate **5% of recorded premiums** is the portfolio's margin target.
+Open the downloaded HTML file in a browser and select **Tail protection** to see the funding gaps. It works offline. Change the payment assumption, reconciliation rule or confidence level, then enter a separate price for each contract as a percentage of its limit. The default **5% of the limit** is an illustrative price. The separate **5% of recorded premiums** is the portfolio's margin target.
 
 ## What the six contracts would have changed
 
@@ -48,6 +48,8 @@ At 30%, the 20 above 40 limit is exhausted in 99.82% of paths. It cuts 99% TVaR 
 - Retain the analytical gross mean from the earlier study and subtract simulated mean recoveries before adding Q. The change in expected profit is `E[R] − Q`. The margin denominator stays at BRL 69,740,638.24. The break-even and target budgets remain 75% and 70% of those premiums. A zero TVaR gap still allows individual paths to exceed the budget.
 - Capital is TVaR less expected cost. Capital released equals the average recovery in the tail less the average recovery across all paths. A fixed premium cancels from this difference. It still affects profit, tail cost and both funding gaps. The results describe the portfolio under hypothetical terms agreed before losses, without assuming actual cover or regulatory capital relief.
 - In the CSV, `tvar_neutral_premium_brl` is the price at which buying the cover leaves TVaR unchanged. `max_premium_at_target_brl` is blank for no cover or when even a free contract fails the target. Trigger, exhaustion and below-target counts use ordinary simulations. Zero counts have limited resolution for rare events. The [earlier probability estimates](margin_risk_2024.md) use additional weighted simulations.
+
+[Next step · Compare economic profit, RAROC and maximum reinsurance bids](reinsurance_value_2024.md)
 
 ## Reproduce
 

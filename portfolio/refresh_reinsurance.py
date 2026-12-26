@@ -15,7 +15,8 @@ def data():
         terms = next(csv.DictReader(f))
     layers = {}
     fields = ("attachment_brl", "limit_brl", "rate_on_line_pct", "retained_tvar_brl",
-              "expected_recovery_brl", "capital_released_brl", "exhausted_paths", "direct_paths")
+              "expected_recovery_brl", "capital_released_brl", "exhausted_paths", "direct_paths",
+              "net_capital_brl")
     with (ROOT / "results/reinsurance_2024.csv").open() as f:
         for row in csv.DictReader(f):
             key = "/".join(row[k] for k in ("scenario", "rule", "confidence_pct"))

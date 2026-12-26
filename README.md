@@ -10,7 +10,7 @@
 
 **Capital under stress.** Under the same 15% stress with the latest available amounts, claims average BRL 59.76 million in the worst 1% of simulations. That is BRL 7.46 million above break-even and BRL 10.94 million above the 5% margin budget. [VaR, TVaR and funding gaps at 95% and 99%](docs/tail_capital_2024.md)
 
-**Reinsurance comparison.** Which contracts would close the funding gap? [Explore the six covers](docs/reinsurance_2024.md) or [download the offline comparison](https://github.com/jsjaramillod/seguro-cafetero-sisser/raw/refs/heads/main/portfolio/reinsurance_2024.html) to adjust prices, payment assumptions, reconciliation rules and confidence levels.
+**Reinsurance decision.** In the independent reference case, paying BRL 500,000 for a BRL 10 million limit above BRL 40 million raises modeled RAROC but reduces economic profit by BRL 208,049 at a 10% capital cost. [Compare the six covers](docs/reinsurance_2024.md) · [See the maximum bids and winners](docs/reinsurance_value_2024.md) · [Download the offline price and RAROC calculator](https://github.com/jsjaramillod/seguro-cafetero-sisser/raw/refs/heads/main/portfolio/reinsurance_2024.html)
 
 ## Original calculator scenarios
 

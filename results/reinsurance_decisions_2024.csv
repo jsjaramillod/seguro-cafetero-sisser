@@ -1,0 +1,145 @@
+scenario,rule,confidence_pct,cost_of_capital_pct,best_economic_value,economic_profit_brl,gain_vs_no_cover_brl,nonnegative_value,highest_raroc,highest_raroc_pct,best_with_margin_and_hurdle
+reference,higher_amount,95,0,10 above 40,12064509.09,327460.34,1,10 above 40,4657.564938,10 above 40
+reference,higher_amount,95,5,10 above 40,12051557.57,469910.34,1,10 above 40,4657.564938,10 above 40
+reference,higher_amount,95,10,10 above 40,12038606.05,612360.34,1,10 above 40,4657.564938,10 above 40
+reference,higher_amount,95,15,10 above 40,12025654.53,754810.35,1,10 above 40,4657.564938,10 above 40
+reference,higher_amount,95,20,10 above 40,12012703.01,897260.35,1,10 above 40,4657.564938,10 above 40
+reference,higher_amount,95,25,10 above 40,11999751.49,1039710.35,1,10 above 40,4657.564938,10 above 40
+reference,higher_amount,99,0,10 above 40,12064509.09,327460.34,1,10 above 40,4657.564938,10 above 40
+reference,higher_amount,99,5,10 above 40,12051557.57,527719.59,1,10 above 40,4657.564938,10 above 40
+reference,higher_amount,99,10,10 above 40,12038606.05,727978.83,1,10 above 40,4657.564938,10 above 40
+reference,higher_amount,99,15,10 above 40,12025654.53,928238.08,1,10 above 40,4657.564938,10 above 40
+reference,higher_amount,99,20,10 above 40,12012703.01,1128497.33,1,10 above 40,4657.564938,10 above 40
+reference,higher_amount,99,25,10 above 40,11999751.49,1328756.57,1,10 above 40,4657.564938,10 above 40
+reference,latest_first,95,0,none,14234194.72,0.0,1,10 above 40,692.167143,none
+reference,latest_first,95,5,none,14078793.2,0.0,1,10 above 40,692.167143,none
+reference,latest_first,95,10,none,13923391.68,0.0,1,10 above 40,692.167143,none
+reference,latest_first,95,15,none,13767990.15,0.0,1,10 above 40,692.167143,none
+reference,latest_first,95,20,none,13612588.63,0.0,1,10 above 40,692.167143,none
+reference,latest_first,95,25,none,13457187.11,0.0,1,10 above 40,692.167143,none
+reference,latest_first,99,0,none,14234194.72,0.0,1,10 above 40,692.167143,none
+reference,latest_first,99,5,none,14020983.95,0.0,1,10 above 40,692.167143,none
+reference,latest_first,99,10,none,13807773.19,0.0,1,10 above 40,692.167143,none
+reference,latest_first,99,15,none,13594562.42,0.0,1,10 above 40,692.167143,none
+reference,latest_first,99,20,10 above 40,13400363.35,19011.7,1,10 above 40,692.167143,10 above 40
+reference,latest_first,99,25,10 above 40,13300683.06,132542.18,1,10 above 40,692.167143,10 above 40
+reference,original_first,95,0,none,25253697.18,0.0,1,none,812.530561,none
+reference,original_first,95,5,none,25098295.66,0.0,1,none,812.530561,none
+reference,original_first,95,10,none,24942894.14,0.0,1,none,812.530561,none
+reference,original_first,95,15,none,24787492.61,0.0,1,none,812.530561,none
+reference,original_first,95,20,none,24632091.09,0.0,1,none,812.530561,none
+reference,original_first,95,25,none,24476689.57,0.0,1,none,812.530561,none
+reference,original_first,99,0,none,25253697.18,0.0,1,none,592.223778,none
+reference,original_first,99,5,none,25040486.41,0.0,1,none,592.223778,none
+reference,original_first,99,10,none,24827275.65,0.0,1,none,592.223778,none
+reference,original_first,99,15,none,24614064.88,0.0,1,none,592.223778,none
+reference,original_first,99,20,none,24400854.11,0.0,1,none,592.223778,none
+reference,original_first,99,25,none,24187643.34,0.0,1,none,592.223778,none
+shared_rate,higher_amount,95,0,10 above 40,12486558.93,749510.18,1,20 above 40,1744.314294,10 above 40
+shared_rate,higher_amount,95,5,10 above 40,12446152.63,1040964.79,1,20 above 40,1744.314294,10 above 40
+shared_rate,higher_amount,95,10,10 above 40,12405746.32,1332419.4,1,20 above 40,1744.314294,10 above 40
+shared_rate,higher_amount,95,15,10 above 40,12365340.02,1623874.01,1,20 above 40,1744.314294,10 above 40
+shared_rate,higher_amount,95,20,10 above 40,12324933.72,1915328.62,1,20 above 40,1744.314294,10 above 40
+shared_rate,higher_amount,95,25,10 above 40,12284527.41,2206783.23,1,20 above 40,1744.314294,10 above 40
+shared_rate,higher_amount,99,0,10 above 40,12486558.93,749510.18,1,20 above 40,1743.138389,10 above 40
+shared_rate,higher_amount,99,5,10 above 40,12420743.46,1157762.18,1,20 above 40,1743.138389,10 above 40
+shared_rate,higher_amount,99,10,10 above 40,12354927.99,1566014.18,1,20 above 40,1743.138389,10 above 40
+shared_rate,higher_amount,99,15,10 above 40,12289112.52,1974266.17,1,20 above 40,1743.138389,10 above 40
+shared_rate,higher_amount,99,20,10 above 40,12223297.06,2382518.17,1,20 above 40,1743.138389,10 above 40
+shared_rate,higher_amount,99,25,10 above 40,12157481.59,2790770.17,1,20 above 40,1743.138389,10 above 40
+shared_rate,latest_first,95,0,none,14234194.72,0.0,1,10 above 40,598.99499,none
+shared_rate,latest_first,95,5,10 above 40,14020445.86,118112.06,1,10 above 40,598.99499,10 above 40
+shared_rate,latest_first,95,10,10 above 40,13902427.65,331954.75,1,10 above 40,598.99499,10 above 40
+shared_rate,latest_first,95,15,10 above 40,13784409.43,545797.45,1,10 above 40,598.99499,10 above 40
+shared_rate,latest_first,95,20,10 above 40,13666391.21,759640.15,1,10 above 40,598.99499,10 above 40
+shared_rate,latest_first,95,25,10 above 40,13548373.0,973482.84,1,10 above 40,598.99499,10 above 40
+shared_rate,latest_first,99,0,none,14234194.72,0.0,1,20 above 40,584.308594,none
+shared_rate,latest_first,99,5,10 above 40,14014970.08,254842.82,1,20 above 40,584.308594,10 above 40
+shared_rate,latest_first,99,10,10 above 40,13891476.07,605416.28,1,20 above 40,584.308594,10 above 40
+shared_rate,latest_first,99,15,10 above 40,13767982.07,955989.75,1,20 above 40,584.308594,10 above 40
+shared_rate,latest_first,99,20,10 above 40,13644488.06,1306563.21,1,20 above 40,584.308594,10 above 40
+shared_rate,latest_first,99,25,10 above 40,13520994.06,1657136.67,1,20 above 40,584.308594,10 above 40
+shared_rate,original_first,95,0,none,25253697.18,0.0,1,none,380.486164,none
+shared_rate,original_first,95,5,none,24921836.27,0.0,1,none,380.486164,none
+shared_rate,original_first,95,10,none,24589975.35,0.0,1,none,380.486164,none
+shared_rate,original_first,95,15,none,24258114.44,0.0,1,none,380.486164,none
+shared_rate,original_first,95,20,none,23926253.53,0.0,1,none,380.486164,none
+shared_rate,original_first,95,25,none,23594392.61,0.0,1,none,380.486164,none
+shared_rate,original_first,99,0,none,25253697.18,0.0,1,none,266.3513,none
+shared_rate,original_first,99,5,none,24779629.71,0.0,1,none,266.3513,none
+shared_rate,original_first,99,10,none,24305562.25,0.0,1,none,266.3513,none
+shared_rate,original_first,99,15,none,23831494.78,0.0,1,none,266.3513,none
+shared_rate,original_first,99,20,none,23357427.31,0.0,1,none,266.3513,none
+shared_rate,original_first,99,25,none,22883359.85,0.0,1,none,266.3513,none
+stress_15pct,higher_amount,95,0,20 above 40,11282868.74,13331460.15,1,20 above 45,52959.711902,20 above 40
+stress_15pct,higher_amount,95,5,20 above 40,11254408.8,13600303.22,1,20 above 45,52959.711902,20 above 40
+stress_15pct,higher_amount,95,10,20 above 40,11225948.86,13869146.29,1,20 above 45,52959.711902,20 above 40
+stress_15pct,higher_amount,95,15,20 above 40,11197488.92,14137989.36,1,20 above 45,52959.711902,20 above 40
+stress_15pct,higher_amount,95,20,20 above 40,11169028.97,14406832.43,1,20 above 45,52959.711902,20 above 40
+stress_15pct,higher_amount,95,25,20 above 40,11140569.03,14675675.51,1,20 above 45,52959.711902,20 above 40
+stress_15pct,higher_amount,99,0,20 above 40,11282868.74,13331460.15,1,20 above 45,19308.65068,20 above 40
+stress_15pct,higher_amount,99,5,20 above 40,11171025.04,13614887.14,1,20 above 45,19308.65068,20 above 40
+stress_15pct,higher_amount,99,10,20 above 40,11059181.34,13898314.13,1,20 above 45,19308.65068,20 above 40
+stress_15pct,higher_amount,99,15,20 above 40,10947337.64,14181741.13,1,20 above 45,19308.65068,20 above 40
+stress_15pct,higher_amount,99,20,20 above 40,10835493.94,14465168.12,1,20 above 45,19308.65068,20 above 40
+stress_15pct,higher_amount,99,25,20 above 40,10723650.24,14748595.11,1,20 above 45,19308.65068,20 above 40
+stress_15pct,latest_first,95,0,20 above 40,11309195.65,10860641.09,1,20 above 45,77399.4173,20 above 40
+stress_15pct,latest_first,95,5,20 above 40,11305746.28,11154494.73,1,20 above 45,77399.4173,20 above 40
+stress_15pct,latest_first,95,10,20 above 40,11302296.9,11448348.37,1,20 above 45,77399.4173,20 above 40
+stress_15pct,latest_first,95,15,20 above 40,11298847.53,11742202.01,1,20 above 45,77399.4173,20 above 40
+stress_15pct,latest_first,95,20,20 above 40,11295398.16,12036055.65,1,20 above 45,77399.4173,20 above 40
+stress_15pct,latest_first,95,25,20 above 40,11291948.79,12329909.29,1,20 above 45,77399.4173,20 above 40
+stress_15pct,latest_first,99,0,20 above 40,11309195.65,10860641.09,1,20 above 45,68248.283999,20 above 40
+stress_15pct,latest_first,99,5,20 above 40,11292692.18,11239408.31,1,20 above 45,68248.283999,20 above 40
+stress_15pct,latest_first,99,10,20 above 40,11276188.71,11618175.54,1,20 above 45,68248.283999,20 above 40
+stress_15pct,latest_first,99,15,20 above 40,11259685.24,11996942.76,1,20 above 45,68248.283999,20 above 40
+stress_15pct,latest_first,99,20,20 above 40,11243181.78,12375709.99,1,20 above 45,68248.283999,20 above 40
+stress_15pct,latest_first,99,25,20 above 40,11226678.31,12754477.21,1,20 above 45,68248.283999,20 above 40
+stress_15pct,original_first,95,0,10 above 40,12490890.09,1022833.07,1,10 above 40,1760.159804,10 above 40
+stress_15pct,original_first,95,5,10 above 40,12455407.83,1284653.82,1,10 above 40,1760.159804,10 above 40
+stress_15pct,original_first,95,10,10 above 40,12419925.57,1546474.57,1,10 above 40,1760.159804,10 above 40
+stress_15pct,original_first,95,15,10 above 40,12384443.31,1808295.32,1,10 above 40,1760.159804,10 above 40
+stress_15pct,original_first,95,20,10 above 40,12348961.04,2070116.07,1,10 above 40,1760.159804,10 above 40
+stress_15pct,original_first,95,25,10 above 40,12313478.78,2331936.83,1,10 above 40,1760.159804,10 above 40
+stress_15pct,original_first,99,0,10 above 40,12490890.09,1022833.07,1,20 above 40,1746.533401,10 above 40
+stress_15pct,original_first,99,5,10 above 40,12450561.06,1377774.74,1,20 above 40,1746.533401,10 above 40
+stress_15pct,original_first,99,10,10 above 40,12410232.04,1732716.4,1,20 above 40,1746.533401,10 above 40
+stress_15pct,original_first,99,15,10 above 40,12369903.01,2087658.07,1,20 above 40,1746.533401,10 above 40
+stress_15pct,original_first,99,20,10 above 40,12329573.99,2442599.74,1,20 above 40,1746.533401,10 above 40
+stress_15pct,original_first,99,25,10 above 40,12289244.96,2797541.4,1,20 above 40,1746.533401,10 above 40
+stress_30pct,higher_amount,95,0,20 above 40,-905217.07,18999941.79,0,20 above 40,-11.373699,infeasible
+stress_30pct,higher_amount,95,5,20 above 40,-1303160.2,18999944.7,0,20 above 40,-11.373699,infeasible
+stress_30pct,higher_amount,95,10,20 above 40,-1701103.33,18999947.61,0,20 above 40,-11.373699,infeasible
+stress_30pct,higher_amount,95,15,20 above 40,-2099046.46,18999950.52,0,20 above 40,-11.373699,infeasible
+stress_30pct,higher_amount,95,20,20 above 40,-2496989.59,18999953.43,0,20 above 40,-11.373699,infeasible
+stress_30pct,higher_amount,95,25,20 above 40,-2894932.71,18999956.34,0,20 above 40,-11.373699,infeasible
+stress_30pct,higher_amount,99,0,20 above 40,-905217.07,18999941.79,0,20 above 40,-8.625102,infeasible
+stress_30pct,higher_amount,99,5,20 above 40,-1429974.35,18999944.7,0,20 above 40,-8.625102,infeasible
+stress_30pct,higher_amount,99,10,20 above 40,-1954731.64,18999947.61,0,20 above 40,-8.625102,infeasible
+stress_30pct,higher_amount,99,15,20 above 40,-2479488.92,18999950.52,0,20 above 40,-8.625102,infeasible
+stress_30pct,higher_amount,99,20,20 above 40,-3004246.21,18999953.43,0,20 above 40,-8.625102,infeasible
+stress_30pct,higher_amount,99,25,20 above 40,-3529003.49,18999956.34,0,20 above 40,-8.625102,infeasible
+stress_30pct,latest_first,95,0,20 above 40,1590401.26,18998414.15,1,20 above 40,19.986607,infeasible
+stress_30pct,latest_first,95,5,20 above 40,1192534.51,18998493.44,1,20 above 40,19.986607,infeasible
+stress_30pct,latest_first,95,10,20 above 40,794667.77,18998572.73,1,20 above 40,19.986607,infeasible
+stress_30pct,latest_first,95,15,20 above 40,396801.02,18998652.03,1,20 above 40,19.986607,infeasible
+stress_30pct,latest_first,95,20,20 above 40,-1065.73,18998731.32,0,20 above 40,19.986607,infeasible
+stress_30pct,latest_first,95,25,20 above 40,-398932.47,18998810.61,0,20 above 40,19.986607,infeasible
+stress_30pct,latest_first,99,0,20 above 40,1590401.26,18998414.15,1,20 above 40,15.155891,infeasible
+stress_30pct,latest_first,99,5,20 above 40,1065720.36,18998493.44,1,20 above 40,15.155891,infeasible
+stress_30pct,latest_first,99,10,20 above 40,541039.46,18998572.73,1,20 above 40,15.155891,infeasible
+stress_30pct,latest_first,99,15,20 above 40,16358.55,18998652.03,1,20 above 40,15.155891,infeasible
+stress_30pct,latest_first,99,20,20 above 40,-508322.35,18998731.32,0,20 above 40,15.155891,infeasible
+stress_30pct,latest_first,99,25,20 above 40,-1033003.25,18998810.61,0,20 above 40,15.155891,infeasible
+stress_30pct,original_first,95,0,20 above 40,10392869.39,16781379.82,1,20 above 50,2125.322437,20 above 40
+stress_30pct,original_first,95,5,20 above 40,10105854.36,16892310.83,1,20 above 50,2125.322437,20 above 40
+stress_30pct,original_first,95,10,20 above 40,9818839.33,17003241.84,1,20 above 50,2125.322437,20 above 40
+stress_30pct,original_first,95,15,20 above 40,9531824.3,17114172.85,1,20 above 50,2125.322437,20 above 40
+stress_30pct,original_first,95,20,20 above 40,9244809.27,17225103.86,1,20 above 50,2125.322437,20 above 40
+stress_30pct,original_first,95,25,20 above 40,8957794.24,17336034.86,1,20 above 50,2125.322437,20 above 40
+stress_30pct,original_first,99,0,20 above 40,10392869.39,16781379.82,1,20 above 50,465.868077,infeasible
+stress_30pct,original_first,99,5,20 above 40,9979040.2,16892310.83,1,20 above 50,465.868077,infeasible
+stress_30pct,original_first,99,10,20 above 40,9565211.02,17003241.84,1,20 above 50,465.868077,infeasible
+stress_30pct,original_first,99,15,20 above 40,9151381.83,17114172.85,1,20 above 50,465.868077,infeasible
+stress_30pct,original_first,99,20,20 above 40,8737552.65,17225103.86,1,20 above 50,465.868077,infeasible
+stress_30pct,original_first,99,25,20 above 40,8323723.46,17336034.86,1,20 above 50,465.868077,infeasible

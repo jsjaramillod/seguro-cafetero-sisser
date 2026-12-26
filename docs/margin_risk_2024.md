@@ -51,6 +51,8 @@ At the reference frequency the ordinary simulation found **0, 0 and 3** breaches
 - For the shared rate, one million additional paths use a Beta(2, 10) proposal to sample more high-frequency years. The likelihood ratio uses the target and proposal beta-binomial probabilities of the observed count. All rules share these paths.
 - The summary reports percentages. The checks CSV stores the sampled tail and standard error as **proportions**. Approximate 95% Monte Carlo intervals use the weighted sample standard error. For example, 87.60% has a simulation interval of 87.54%–87.66%. These intervals measure simulation noise only. Uncertainty about reporting, frequency, dependence and severity is outside them.
 
+[Next step · Calculate VaR, TVaR and the funding gaps at 95% and 99%](tail_capital_2024.md)
+
 ## Reproduce
 
 Use the [historical SQLite database](../data/README.md), the [pinned Python environment](payment_frequency_ml.md#reproduce-the-comparison) and the included [reconciliation limits](../results/reconciled_margin_limits_2024.csv). The runner verifies the historical sample against the [annual totals](../data/demo.sql), opens the database read-only and exports only aggregates. The [tests](../tests/test_ml_margin_risk_2024.py) also run without the private database.

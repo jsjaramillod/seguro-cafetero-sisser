@@ -8,6 +8,8 @@
 
 **Monte Carlo risk.** With a 15% payment probability on the 760 unresolved policies, the estimated chance of falling below the 5% margin is 0.35% using earlier amounts, 87.60% using the latest amounts and 98.85% using the higher amount on each policy. [Compare payment assumptions and margin distributions](docs/margin_risk_2024.md)
 
+**Capital under stress.** Under the same 15% stress with the latest available amounts, claims average BRL 59.76 million in the worst 1% of simulations. That is BRL 7.46 million above break-even and BRL 10.94 million above the 5% margin budget. [VaR, TVaR and funding gaps at 95% and 99%](docs/tail_capital_2024.md)
+
 ## Original calculator scenarios
 
 | Per-policy result | Reference frequency of 3.42% | Scenario frequency of 30% |

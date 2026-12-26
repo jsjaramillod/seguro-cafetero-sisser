@@ -135,10 +135,10 @@ def risk_interval(breach, weighted):
     return tail, lower, upper
 
 
-def run(n, premiums, frequency, amounts, budgets):
+def direct_scenarios(n, frequency, amounts):
+    """Replay the ordinary cost paths in the same order for margin and capital calculations."""
     scenarios = (("reference", frequency, 0.0), ("shared_rate", frequency, 0.01),
                  ("stress_15pct", 0.15, 0.0), ("stress_30pct", 0.30, 0.0))
-    summary, checks = [], []
     for index, (scenario, p, rho) in enumerate(scenarios):
         streams = np.random.SeedSequence([SEED, index]).spawn(4)
         costs = direct(np.random.default_rng(streams[0]), n, p, rho, amounts, DIRECT)
@@ -147,12 +147,18 @@ def run(n, premiums, frequency, amounts, budgets):
         sd_cost = np.sqrt(n * p * amounts.var() + count_var * amounts.mean() ** 2)
         if abs(costs.mean() - mean_cost) > 6 * sd_cost / np.sqrt(DIRECT):
             raise ValueError("Mean simulated cost differs from the compound model expectation")
+        yield scenario, p, rho, costs, mean_cost, sd_cost, streams[1:]
+
+
+def run(n, premiums, frequency, amounts, budgets):
+    summary, checks = [], []
+    for scenario, p, rho, costs, mean_cost, sd_cost, streams in direct_scenarios(n, frequency, amounts):
         if rho:
             shared_costs, weights = shared_tail(
-                np.random.default_rng(streams[1]), n, p, rho, amounts, SHARED_WEIGHTED)
+                np.random.default_rng(streams[0]), n, p, rho, amounts, SHARED_WEIGHTED)
 
         quantiles = np.quantile(costs, [0.95, 0.5, 0.05])
-        for rule, stream in zip(RULES, streams[1:]):
+        for rule, stream in zip(RULES, streams):
             budget = budgets[rule]
             if rho:
                 breach, weighted = True, weights * (shared_costs > int(budget))

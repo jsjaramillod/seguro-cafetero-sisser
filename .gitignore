@@ -35,6 +35,7 @@ __pycache__/
 !/results/margin_risk_checks_2024.csv
 !/results/unresolved_tails_2024.csv
 !/results/tail_capital_2024.csv
+!/results/reinsurance_2024.csv
 !/results/dash_forecast_comparison_2024.csv
 !/results/gamma_quote_2024.csv
 !/results/gamma_quote_2024_diagnostics.csv
@@ -70,3 +71,4 @@ __pycache__/
 !/docs/reconciled_pricing_2024.md
 !/docs/margin_risk_2024.md
 !/docs/tail_capital_2024.md
+!/docs/reinsurance_2024.md

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brazil coffee insurance · Aggregate reinsurance</title>
+<style>
+:root{--ink:#142f3f;--muted:#49616b;--green:#006960;--accent:#b6411e;--border:#d5e0df}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f4;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;padding:32px 36px;margin:auto}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3.4vw,42px);line-height:1.2;letter-spacing:-.04em;margin:7px 0}
+h2{font-size:19px;letter-spacing:-.02em}p{color:var(--muted)}
+small,.cap,th{font-size:12px;font-weight:650;line-height:1.35}
+.cap{color:var(--green);letter-spacing:.13em;text-transform:uppercase}
+.filters, .heading, .detail, .stats{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.filters{margin:23px 0;align-items:end;gap:12px}
+label{display:grid;gap:5px;color:var(--muted);font-size:13px;flex:auto}
+select,input,button{color:var(--ink);background:#fff;font:inherit;border:1px solid #b6c9c6;border-radius:6px}
+select,button{padding:9px 12px;cursor:pointer;height:41px;font-size:14px}
+button{background:var(--ink);color:white;border:0;font-weight:600;padding:9px 18px}
+button:hover{background:#006960}
+:focus-visible{outline:3px solid #168bce;outline-offset:2px}
+section{background:white;border:1px solid var(--border);border-radius:13px;overflow:hidden}
+.heading,.detail{justify-content:space-between;padding:18px 22px}
+.heading p,.detail p{font-size:13px}
+.legend{display:flex;gap:16px;font-size:13px;flex-wrap:wrap}
+.legend span:before{content:"";display:inline-block;height:9px;width:9px;background:var(--green);margin-right:6px;border-radius:2px}
+.legend span:nth-child(2):before{background:#cc582a}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:815px;font-size:14px}
+th,td{text-align:right;border-top:1px solid var(--border);padding:10px 13px}
+th{background:#f7f9f9;color:var(--muted);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:22px}
+th:last-child,td:last-child{padding-right:22px}
+td:first-child{white-space:nowrap;font-weight:600}
+tr:first-child td{background:#f4f7f8}
+input{width:65px;padding:5px;font-size:14px;text-align:right}
+input:invalid{border-color:var(--accent)}
+.plot{width:30%;min-width:200px;text-align:left}
+.bar{display:flex;gap:8px;align-items:center}.bar b{width:49px;text-align:right}
+.track{position:relative;height:13px;background:#eff4f3;flex:auto;border-radius:2px}
+.fill{display:block;height:100%;border-radius:2px}
+.mark{position:absolute;height:19px;top:-3px;border-left:1px dashed var(--ink)}
+.gap{color:var(--accent);font-weight:650}
+.under{color:var(--green)}
+.note{font-size:13px;border-top:1px solid var(--border);padding:13px 22px}
+.detail{background:#e4f1ec;border-top:1px solid var(--border);align-items:flex-start}
+.detail>div:first-child{min-width:212px}
+.detail select{height:37px;padding:6px;font-size:14px}
+.stats{flex:1;justify-content:space-between;gap:14px}
+.stats div{display:grid;gap:3px}
+.stats b{font-size:20px}.stats small{color:#355b5a}
+footer{font-size:13px;color:var(--muted);padding:18px 4px}
+summary{cursor:pointer;font-weight:650;color:var(--ink);padding-bottom:7px}
+footer p{max-width:93ch;margin:6px 0}
+@media(max-width:730px){main{padding:20px 12px}.heading,.detail,.note{padding:14px}label{width:100%}.stats{flex-basis:100%}.stats div{min-width:44%}.filters{gap:9px}th:first-child,td:first-child{padding-left:12px;position:sticky;left:0;background:white;z-index:1}}
+</style>
+</head>
+<body>
+<main>
+<div class="cap">Brasilseg &nbsp; / &nbsp; Minas Gerais &nbsp; / &nbsp; 2024 coffee insurance</div>
+<h1>How much protection does each layer buy?</h1>
+<p>Compare the same 2,688 policies under six aggregate stop-loss contracts. All amounts are in millions of BRL.</p>
+<div class="filters">
+<label>Payment assumption for the 760 unresolved policies
+<select id="scenario">
+<option value="reference">3.42% payment frequency · independent</option>
+<option value="shared_rate">3.42% frequency · 1% correlation</option>
+<option value="stress_15pct" selected>15% payment frequency · stress</option>
+<option value="stress_30pct">30% payment frequency · stress</option>
+</select></label>
+<label>When both amounts are available
+<select id="rule">
+<option value="original_first">Original amount</option><option value="latest_first" selected>Latest amount</option><option value="higher_amount">Higher amount</option>
+</select></label>
+<label>Confidence
+<select id="level"><option>95</option><option selected>99</option></select></label>
+<button type="button" id="reset">Reset prices</button>
+</div>
+<section>
+<div class="heading">
+<div><h2 id="chartTitle">Tail cost including the reinsurance premium</h2>
+<p id="threshold"></p></div>
+<div class="legend"><span>Within budget</span><span>Above budget</span></div>
+</div>
+<div class="scroll" tabindex="0" aria-label="Scroll to compare all contract metrics">
+<table aria-label="Aggregate stop-loss contracts">
+<thead><tr><th>Limit above<br>attachment</th><th>Price<br>% of limit</th><th>Premium<br>paid</th>
+<th class="plot" id="tvar">TVaR incl. premium</th><th>Gap to<br>break-even</th><th>Gap to<br>5% target</th><th>Capital<br>released</th><th>Expected<br>margin</th></tr></thead>
+<tbody id="layers"></tbody>
+</table>
+</div>
+<p class="note">Edit each price to test a quote. The 5% starting price is illustrative. The two gaps overlap. Capital released measures the change in TVaR above expected cost.</p>
+<div class="detail">
+<div><label>Inspect a layer<select id="detail"></select></label></div>
+<div class="stats" aria-live="polite" id="stats"></div>
+</div>
+</section>
+<footer>
+<details><summary>How to read this comparison</summary>
+<p>For a 20 limit above 40, the reinsurer covers the portion of aggregate claims between BRL 40m and BRL 60m. Any excess beyond that remains with the insurer. Each row is a separate contract.</p>
+<p>TVaR averages the highest 5% or 1% of costs. A layer pays before its premium is added once. The margin denominator is the original BRL 69.74m in recorded premiums, with 25% allocated to expenses and commissions. The dashed line marks the budget after reserving a 5% margin.</p>
+<p>The premium ceiling is the most that could be paid while keeping TVaR within the 5% margin budget. “Infeasible” means the retained tail cost alone is too high. Expected recovery is the premium that leaves expected profit unchanged. A fixed price moves mean and tail cost equally, so it does not change capital released.</p>
+</details>
+<p>SISSER · One million simulations per scenario · Conditional on the selected payment assumptions. Values use precomputed aggregates. No individual policy data or market quotes are included.</p>
+</footer>
+</main>
+<script id="portfolio-data" type="application/json">{"premium":69740638.24,"budget":48818446.768,"target":5.0,"cases":{"reference/original_first/95":{"contracts":[[0.0,0.0,0.0,30159811.94,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,30159811.94,0.0,0.0,0.0,1000000.0],[40000000.0,20000000.0,5.0,30159811.94,0.0,0.0,0.0,1000000.0],[45000000.0,10000000.0,5.0,30159811.94,0.0,0.0,0.0,1000000.0],[45000000.0,20000000.0,5.0,30159811.94,0.0,0.0,0.0,1000000.0],[50000000.0,10000000.0,5.0,30159811.94,0.0,0.0,0.0,1000000.0],[50000000.0,20000000.0,5.0,30159811.94,0.0,0.0,0.0,1000000.0]],"expected":27051781.5},"reference/original_first/99":{"contracts":[[0.0,0.0,0.0,31315996.85,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,31315996.85,0.0,0.0,0.0,1000000.0],[40000000.0,20000000.0,5.0,31315996.85,0.0,0.0,0.0,1000000.0],[45000000.0,10000000.0,5.0,31315996.85,0.0,0.0,0.0,1000000.0],[45000000.0,20000000.0,5.0,31315996.85,0.0,0.0,0.0,1000000.0],[50000000.0,10000000.0,5.0,31315996.85,0.0,0.0,0.0,1000000.0],[50000000.0,20000000.0,5.0,31315996.85,0.0,0.0,0.0,1000000.0]],"expected":27051781.5},"reference/latest_first/95":{"contracts":[[0.0,0.0,0.0,41179314.4,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,40000000.0,64889.8,1114424.6,0.0,1000000.0],[40000000.0,20000000.0,5.0,40000000.0,64889.8,1114424.6,0.0,1000000.0],[45000000.0,10000000.0,5.0,41178756.55,27.89,529.95,0.0,1000000.0],[45000000.0,20000000.0,5.0,41178756.55,27.89,529.95,0.0,1000000.0],[50000000.0,10000000.0,5.0,41179314.4,0.0,0.0,0.0,1000000.0],[50000000.0,20000000.0,5.0,41179314.4,0.0,0.0,0.0,1000000.0]],"expected":38071283.96},"reference/latest_first/99":{"contracts":[[0.0,0.0,0.0,42335499.31,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,40000000.0,64889.8,2270609.51,0.0,1000000.0],[40000000.0,20000000.0,5.0,40000000.0,64889.8,2270609.51,0.0,1000000.0],[45000000.0,10000000.0,5.0,42332710.08,27.89,2761.34,0.0,1000000.0],[45000000.0,20000000.0,5.0,42332710.08,27.89,2761.34,0.0,1000000.0],[50000000.0,10000000.0,5.0,42335499.31,0.0,0.0,0.0,1000000.0],[50000000.0,20000000.0,5.0,42335499.31,0.0,0.0,0.0,1000000.0]],"expected":38071283.96},"reference/higher_amount/95":{"contracts":[[0.0,0.0,0.0,43676460.37,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,40000000.0,827460.34,2849000.03,0.0,1000000.0],[40000000.0,20000000.0,5.0,40000000.0,827460.34,2849000.03,0.0,1000000.0],[45000000.0,10000000.0,5.0,43638883.58,1878.84,35697.95,0.0,1000000.0],[45000000.0,20000000.0,5.0,43638883.58,1878.84,35697.95,0.0,1000000.0],[50000000.0,10000000.0,5.0,43676460.37,0.0,0.0,0.0,1000000.0],[50000000.0,20000000.0,5.0,43676460.37,0.0,0.0,0.0,1000000.0]],"expected":40568429.93},"reference/higher_amount/99":{"contracts":[[0.0,0.0,0.0,44832645.28,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,40000000.0,827460.34,4005184.94,0.0,1000000.0],[40000000.0,20000000.0,5.0,40000000.0,827460.34,4005184.94,0.0,1000000.0],[45000000.0,10000000.0,5.0,44644761.34,1878.84,186005.1,0.0,1000000.0],[45000000.0,20000000.0,5.0,44644761.34,1878.84,186005.1,0.0,1000000.0],[50000000.0,10000000.0,5.0,44832645.28,0.0,0.0,0.0,1000000.0],[50000000.0,20000000.0,5.0,44832645.28,0.0,0.0,0.0,1000000.0]],"expected":40568429.93},"shared_rate/original_first/95":{"contracts":[[0.0,0.0,0.0,33688999.77,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,33674638.54,718.06,13643.17,0.0,1000000.0],[40000000.0,20000000.0,5.0,33674638.54,718.06,13643.17,0.0,1000000.0],[45000000.0,10000000.0,5.0,33688502.05,24.89,472.83,0.0,1000000.0],[45000000.0,20000000.0,5.0,33688502.05,24.89,472.83,0.0,1000000.0],[50000000.0,10000000.0,5.0,33688999.77,0.0,0.0,0.0,1000000.0],[50000000.0,20000000.0,5.0,33688999.77,0.0,0.0,0.0,1000000.0]],"expected":27051781.5},"shared_rate/original_first/99":{"contracts":[[0.0,0.0,0.0,36533130.84,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,36461324.68,718.06,71088.1,0.0,1000000.0],[40000000.0,20000000.0,5.0,36461324.68,718.06,71088.1,0.0,1000000.0],[45000000.0,10000000.0,5.0,36530642.27,24.89,2463.68,0.0,1000000.0],[45000000.0,20000000.0,5.0,36530642.27,24.89,2463.68,0.0,1000000.0],[50000000.0,10000000.0,5.0,36533130.84,0.0,0.0,0.0,1000000.0],[50000000.0,20000000.0,5.0,36533130.84,0.0,0.0,0.0,1000000.0]],"expected":27051781.5},"shared_rate/latest_first/95":{"contracts":[[0.0,0.0,0.0,44708502.23,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,40027378.94,404269.36,4276853.93,858.0,1000000.0],[40000000.0,20000000.0,5.0,40000000.0,405638.31,4302863.92,0.0,1000000.0],[45000000.0,10000000.0,5.0,44152069.72,27821.63,528610.88,31.0,1000000.0],[45000000.0,20000000.0,5.0,44151085.62,27870.83,529545.78,0.0,1000000.0],[50000000.0,10000000.0,5.0,44681123.29,1368.95,26009.99,0.0,1000000.0],[50000000.0,20000000.0,5.0,44681123.29,1368.95,26009.99,0.0,1000000.0]],"expected":38071283.96},"shared_rate/latest_first/99":{"contracts":[[0.0,0.0,0.0,47552633.3,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,40136894.69,404269.36,7011469.25,858.0,1000000.0],[40000000.0,20000000.0,5.0,40000000.0,405638.31,7146994.99,0.0,1000000.0],[45000000.0,10000000.0,5.0,45004920.53,27821.63,2519891.14,31.0,1000000.0],[45000000.0,20000000.0,5.0,45000000.0,27870.83,2524762.47,0.0,1000000.0],[50000000.0,10000000.0,5.0,47415738.61,1368.95,135525.75,0.0,1000000.0],[50000000.0,20000000.0,5.0,47415738.61,1368.95,135525.75,0.0,1000000.0]],"expected":38071283.96},"shared_rate/higher_amount/95":{"contracts":[[0.0,0.0,0.0,47205648.2,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,40127045.83,1249510.18,5829092.19,3848.0,1000000.0],[40000000.0,20000000.0,5.0,40000115.95,1255856.67,5949675.57,6.0,1000000.0],[45000000.0,10000000.0,5.0,45005454.22,111854.65,2088339.33,185.0,1000000.0],[45000000.0,20000000.0,5.0,45000000.0,112127.36,2093520.84,0.0,1000000.0],[50000000.0,10000000.0,5.0,47078718.32,6346.49,120583.38,6.0,1000000.0],[50000000.0,20000000.0,5.0,47078602.37,6352.29,120693.53,0.0,1000000.0]],"expected":40568429.93},"shared_rate/higher_amount/99":{"contracts":[[0.0,0.0,0.0,50049779.27,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,40635229.13,1249510.18,8165039.96,3848.0,1000000.0],[40000000.0,20000000.0,5.0,40000579.77,1255856.67,8793342.83,6.0,1000000.0],[45000000.0,10000000.0,5.0,45027271.11,111854.65,4910653.51,185.0,1000000.0],[45000000.0,20000000.0,5.0,45000000.0,112127.36,4937651.91,0.0,1000000.0],[50000000.0,10000000.0,5.0,49415129.9,6346.49,628302.87,6.0,1000000.0],[50000000.0,20000000.0,5.0,49414550.14,6352.29,628876.84,0.0,1000000.0]],"expected":40568429.93},"stress_15pct/original_first/95":{"contracts":[[0.0,0.0,0.0,46783481.91,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,40024233.82,1522833.07,5236415.02,1220.0,1000000.0],[40000000.0,20000000.0,5.0,40000000.0,1524044.76,5259437.15,0.0,1000000.0],[45000000.0,10000000.0,5.0,45000075.76,92799.32,1690606.83,6.0,1000000.0],[45000000.0,20000000.0,5.0,45000000.0,92803.11,1690678.8,0.0,1000000.0],[50000000.0,10000000.0,5.0,46759248.09,1211.69,23022.13,0.0,1000000.0],[50000000.0,20000000.0,5.0,46759248.09,1211.69,23022.13,0.0,1000000.0]],"expected":40837421.66},"stress_15pct/original_first/99":{"contracts":[[0.0,0.0,0.0,48742835.51,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,40121169.1,1522833.07,7098833.34,1220.0,1000000.0],[40000000.0,20000000.0,5.0,40000000.0,1524044.76,7218790.75,0.0,1000000.0],[45000000.0,10000000.0,5.0,45000378.79,92799.32,3649657.4,6.0,1000000.0],[45000000.0,20000000.0,5.0,45000000.0,92803.11,3650032.4,0.0,1000000.0],[50000000.0,10000000.0,5.0,48621666.41,1211.69,119957.41,0.0,1000000.0],[50000000.0,20000000.0,5.0,48621666.41,1211.69,119957.41,0.0,1000000.0]],"expected":40837421.66},"stress_15pct/latest_first/95":{"contracts":[[0.0,0.0,0.0,57802984.37,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,47802984.37,9646157.17,353842.83,749849.0,1000000.0],[40000000.0,20000000.0,5.0,40065270.48,11860641.09,5877072.8,3097.0,1000000.0],[45000000.0,10000000.0,5.0,47802984.37,6677661.65,3322338.35,122653.0,1000000.0],[45000000.0,20000000.0,5.0,45000273.43,6864807.55,5937903.4,18.0,1000000.0],[50000000.0,10000000.0,5.0,50065270.48,2214483.92,5523229.98,3097.0,1000000.0],[50000000.0,20000000.0,5.0,50000000.0,2217747.44,5585236.93,0.0,1000000.0]],"expected":51856924.12},"stress_15pct/latest_first/99":{"contracts":[[0.0,0.0,0.0,59762337.97,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,49762337.97,9646157.17,353842.83,749849.0,1000000.0],[40000000.0,20000000.0,5.0,40326352.4,11860641.09,7575344.48,3097.0,1000000.0],[45000000.0,10000000.0,5.0,49762337.97,6677661.65,3322338.35,122653.0,1000000.0],[45000000.0,20000000.0,5.0,45001367.15,6864807.55,7896163.27,18.0,1000000.0],[50000000.0,10000000.0,5.0,50326352.4,2214483.92,7221501.66,3097.0,1000000.0],[50000000.0,20000000.0,5.0,50000000.0,2217747.44,7544590.53,0.0,1000000.0]],"expected":51856924.12},"stress_15pct/higher_amount/95":{"contracts":[[0.0,0.0,0.0,60300130.34,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,50300130.34,9963804.13,36195.87,958207.0,1000000.0],[40000000.0,20000000.0,5.0,40591808.77,14331460.15,5376861.42,24374.0,1000000.0],[45000000.0,10000000.0,5.0,50300130.34,8574250.11,1425749.89,387855.0,1000000.0],[45000000.0,20000000.0,5.0,45005193.05,9360795.92,5934141.37,280.0,1000000.0],[50000000.0,10000000.0,5.0,50591808.77,4367656.02,5340665.55,24374.0,1000000.0],[50000000.0,20000000.0,5.0,50000000.0,4397246.46,5902883.88,0.0,1000000.0]],"expected":54354070.09},"stress_15pct/higher_amount/99":{"contracts":[[0.0,0.0,0.0,62259483.94,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,52259483.94,9963804.13,36195.87,958207.0,1000000.0],[40000000.0,20000000.0,5.0,42259483.94,14331460.15,5668539.85,24374.0,1000000.0],[45000000.0,10000000.0,5.0,52259483.94,8574250.11,1425749.89,387855.0,1000000.0],[45000000.0,20000000.0,5.0,45025965.24,9360795.92,7872722.78,280.0,1000000.0],[50000000.0,10000000.0,5.0,52259483.94,4367656.02,5632343.98,24374.0,1000000.0],[50000000.0,20000000.0,5.0,50000000.0,4397246.46,7862237.49,0.0,1000000.0]],"expected":54354070.09},"stress_30pct/original_first/95":{"contracts":[[0.0,0.0,0.0,66652909.9,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,56652909.9,9995133.3,4866.7,994892.0,1000000.0],[40000000.0,20000000.0,5.0,46652909.9,17781379.82,2218620.18,350528.0,1000000.0],[45000000.0,10000000.0,5.0,56652909.9,9731148.77,268851.23,843918.0,1000000.0],[45000000.0,20000000.0,5.0,46654352.74,13615922.4,6382634.76,48120.0,1000000.0],[50000000.0,10000000.0,5.0,56652909.9,7786246.52,2213753.48,350528.0,1000000.0],[50000000.0,20000000.0,5.0,50054983.24,8700748.9,7897177.76,2118.0,1000000.0]],"expected":58693989.11},"stress_30pct/original_first/99":{"contracts":[[0.0,0.0,0.0,69189193.0,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,59189193.0,9995133.3,4866.7,994892.0,1000000.0],[40000000.0,20000000.0,5.0,49189193.0,17781379.82,2218620.18,350528.0,1000000.0],[45000000.0,10000000.0,5.0,59189193.0,9731148.77,268851.23,843918.0,1000000.0],[45000000.0,20000000.0,5.0,49189193.0,13615922.4,6384077.6,48120.0,1000000.0],[50000000.0,10000000.0,5.0,59189193.0,7786246.52,2213753.48,350528.0,1000000.0],[50000000.0,20000000.0,5.0,50274916.19,8700748.9,10213527.91,2118.0,1000000.0]],"expected":58693989.11},"stress_30pct/latest_first/95":{"contracts":[[0.0,0.0,0.0,77672412.36,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,67672412.36,10000000.0,0.0,1000000.0,1000000.0],[40000000.0,20000000.0,5.0,57672412.36,19998414.15,1585.85,998182.0,1000000.0],[45000000.0,10000000.0,5.0,67672412.36,9999997.94,2.06,999997.0,1000000.0],[45000000.0,20000000.0,5.0,57672412.36,19857017.05,142982.95,905572.0,1000000.0],[50000000.0,10000000.0,5.0,67672412.36,9998414.15,1585.85,998182.0,1000000.0],[50000000.0,20000000.0,5.0,57672412.36,18390266.64,1609733.36,456671.0,1000000.0]],"expected":69713491.57},"stress_30pct/latest_first/99":{"contracts":[[0.0,0.0,0.0,80208695.46,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,70208695.46,10000000.0,0.0,1000000.0,1000000.0],[40000000.0,20000000.0,5.0,60208695.46,19998414.15,1585.85,998182.0,1000000.0],[45000000.0,10000000.0,5.0,70208695.46,9999997.94,2.06,999997.0,1000000.0],[45000000.0,20000000.0,5.0,60208695.46,19857017.05,142982.95,905572.0,1000000.0],[50000000.0,10000000.0,5.0,70208695.46,9998414.15,1585.85,998182.0,1000000.0],[50000000.0,20000000.0,5.0,60208695.46,18390266.64,1609733.36,456671.0,1000000.0]],"expected":69713491.57},"stress_30pct/higher_amount/95":{"contracts":[[0.0,0.0,0.0,80169558.33,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,70169558.33,10000000.0,0.0,1000000.0,1000000.0],[40000000.0,20000000.0,5.0,60169558.33,19999941.79,58.21,999916.0,1000000.0],[45000000.0,10000000.0,5.0,70169558.33,10000000.0,0.0,1000000.0,1000000.0],[45000000.0,20000000.0,5.0,60169558.33,19979299.3,20700.7,981483.0,1000000.0],[50000000.0,10000000.0,5.0,70169558.33,9999941.79,58.21,999916.0,1000000.0],[50000000.0,20000000.0,5.0,60169558.33,19412601.01,587398.99,720351.0,1000000.0]],"expected":72210637.54},"stress_30pct/higher_amount/99":{"contracts":[[0.0,0.0,0.0,82705841.43,0.0,0.0,0.0,1000000.0],[40000000.0,10000000.0,5.0,72705841.43,10000000.0,0.0,1000000.0,1000000.0],[40000000.0,20000000.0,5.0,62705841.43,19999941.79,58.21,999916.0,1000000.0],[45000000.0,10000000.0,5.0,72705841.43,10000000.0,0.0,1000000.0,1000000.0],[45000000.0,20000000.0,5.0,62705841.43,19979299.3,20700.7,981483.0,1000000.0],[50000000.0,10000000.0,5.0,72705841.43,9999941.79,58.21,999916.0,1000000.0],[50000000.0,20000000.0,5.0,62705841.43,19412601.01,587398.99,720351.0,1000000.0]],"expected":72210637.54}}}</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const {cases, premium, budget, target} = JSON.parse(el("portfolio-data").textContent);
+const money = v => (v/1e6).toFixed(2);
+const nameOf = ([a,l]) => l ? (l/1e6)+" above "+(a/1e6) : "No cover";
+const base = Object.values(cases)[0].contracts;
+const lossBudget = budget + target*premium/100;
+const prices = [null];
+base.forEach((terms,i) => {
+  const tr = el("layers").insertRow();
+  for(let j=0;j<8;j++) tr.insertCell();
+  const name = nameOf(terms);
+  tr.cells[0].textContent = name;
+  if(!i){tr.cells[1].textContent = "—";return;}
+  const input = document.createElement("input");
+  Object.assign(input,{type:"number",min:"0",max:"100",step:"any",value:terms[2]});
+  input.required=true;
+  input.setAttribute("aria-label","Price as percentage of limit for "+name);
+  input.oninput=render;
+  tr.cells[1].append(input);
+  prices.push(input);
+  el("detail").add(new Option(name,i));
+});
+el("detail").value = "2";
+el("threshold").textContent = "5% margin budget  "+money(budget)+"    ·    Break-even budget  "+money(lossBudget);
+function render(){
+  const group=cases[[el("scenario").value,el("rule").value,el("level").value].join("/")];
+  el("tvar").textContent = "TVaR "+el("level").value+"% incl. premium";
+  const lines=group.contracts.map(([a,l,rate,retained,recovery,capital,hits,n],i)=>{
+    const valid=!i || prices[i].checkValidity();
+    const fee=i ? prices[i].valueAsNumber*l/100 : 0;
+    return {valid,fee,cost:retained+fee,retained,recovery,capital,exhausted:100*hits/n};
+  });
+  const span=Math.max(60e6,...lines.filter(r=>r.valid).map(r=>r.cost));
+  const marker=100*budget/span;
+  lines.forEach(({valid,fee,cost,recovery,capital},i)=>{
+    const cells=el("layers").rows[i].cells;
+    if(!valid){for(let j=2;j<8;j++) cells[j].textContent="—";return;}
+    cells[2].textContent=money(fee);
+    const split=Math.min(100,100*budget/cost);
+    cells[3].innerHTML='<div class="bar"><div class="track"><span class="fill" style="width:'+100*cost/span+'%;background:linear-gradient(90deg,#006960 '+split+'%,#cc582a '+split+'%)"></span><span class="mark" style="left:'+marker+'%"></span></div><b>'+money(cost)+'</b></div>';
+    [lossBudget,budget].forEach((cap,j)=>{
+      cells[4+j].className=cost>cap?"gap":"under";
+      cells[4+j].textContent=money(Math.max(0,cost-cap));
+    });
+    cells[6].textContent=money(capital);
+    cells[7].textContent=(100*(lossBudget-group.expected+recovery-fee)/premium).toFixed(2)+"%";
+  });
+  const r=lines[Number(el("detail").value)];
+  const items=[["Expected recovery",money(r.recovery)],["Limit exhausted",(r.exhausted>0 && r.exhausted<.01?"<0.01":r.exhausted.toFixed(2))+"%"],
+    ["Premium ceiling at 5%",r.retained>budget?"Infeasible":money(budget-r.retained)],
+    ["TVaR saving",r.valid?money(lines[0].cost-r.cost):"—"]];
+  el("stats").innerHTML=items.map(([key,val])=>"<div><small>"+key+"</small><b>"+val+"</b></div>").join("");
+}
+for(const id of ["scenario","rule","level","detail"]) el(id).onchange=render;
+el("reset").onclick=()=>{prices.forEach((p,i)=>{if(p) p.value=base[i][2];});render();};
+render();
+</script>
+</body>
+</html>

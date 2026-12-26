@@ -60,6 +60,8 @@ For a claim measure R, either VaR or TVaR, and total indemnities L, the followin
 - **Simulation precision.** The standard error of each risk estimate uses 50 separate batches of 20,000 paths. Divide the sample standard deviation of batch estimates by the square root of 50. For the 15% stress, 99% TVaR has a simulation standard error of about BRL 15,359. This describes sampling noise from the simulation alone.
 - **Model risk.** Payment frequency is 33/965 in the reference case. The 1% correlation and higher frequencies are illustrative sensitivities with no assigned probabilities. Drawing amounts from the 533 positive observations in 2021–2023 caps each simulated payment at the historical maximum. The results depend on this assumption, the treatment of reporting gaps and the lack of dependence between payment size and frequency. Confirm disputed amounts and obtain dated settlement records before treating any scenario as a capital plan.
 
+[Next step · Compare six aggregate reinsurance contracts and their effect on capital](reinsurance_2024.md)
+
 ## Reproduce
 
 Use the [historical database](../data/README.md), the [Python environment](payment_frequency_ml.md#reproduce-the-comparison) and the included SQL reconciliation limits and simulation checks. From the repository root run the following commands.
